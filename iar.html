@@ -1,0 +1,1352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DENR GSS - IAR Management</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <style>
+        :root {
+            --blue: #2563eb;
+            --green: #10b981;
+            --slate: #64748b;
+            --slate-light: #f1f5f9;
+            --slate-border: #e2e8f0;
+            --white: #ffffff;
+            --text: #0f172a;
+            --text-light: #475569;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--slate-light);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        .app-container {
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Sidebar Styles */
+        .sidebar {
+            width: 260px;
+            background: var(--white);
+            border-right: 1px solid var(--slate-border);
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            height: 100vh;
+            left: 0;
+            top: 0;
+            z-index: 100;
+        }
+
+        .sidebar-header {
+            padding: 2rem 1.5rem;
+            border-bottom: 1px solid var(--slate-border);
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .logo {
+            width: 40px;
+            height: 40px;
+            background: var(--green);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 700;
+            font-size: 1rem;
+            color: var(--white);
+        }
+
+        .logo-text h1 {
+            font-size: 1.125rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .logo-text p {
+            font-size: 0.75rem;
+            color: var(--slate);
+        }
+
+        .nav-menu {
+            flex: 1;
+            padding: 1.5rem 0;
+            overflow-y: auto;
+        }
+
+        .nav-section {
+            margin-bottom: 2rem;
+        }
+
+        .nav-section-title {
+            padding: 0 1.5rem;
+            font-size: 0.6875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--slate);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .nav-item {
+            padding: 0.625rem 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            cursor: pointer;
+            color: var(--text-light);
+            font-size: 0.875rem;
+            transition: all 0.2s;
+        }
+
+        .nav-item:hover {
+            background: var(--slate-light);
+            color: var(--text);
+        }
+
+        .nav-item.active {
+            background: var(--slate-light);
+            color: var(--green);
+            font-weight: 500;
+        }
+
+        .nav-icon {
+            width: 18px;
+            height: 18px;
+            opacity: 0.9;
+        }
+
+        .sidebar-footer {
+            padding: 1.5rem;
+            border-top: 1px solid var(--slate-border);
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .user-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 6px;
+            background: var(--green);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.75rem;
+            color: var(--white);
+        }
+
+        .user-info h4 {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .user-info p {
+            font-size: 0.75rem;
+            color: var(--slate);
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 2rem;
+            margin-left: 260px;
+        }
+
+        .page-header {
+            margin-bottom: 2rem;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 2rem;
+        }
+
+        .page-title {
+            font-size: 1.875rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 0.5rem;
+        }
+
+        .page-subtitle {
+            color: var(--text-light);
+            font-size: 0.9375rem;
+        }
+
+        .create-btn {
+            background: var(--green);
+            color: var(--white);
+            border: none;
+            padding: 0.625rem 1.5rem;
+            border-radius: 6px;
+            font-weight: 500;
+            font-size: 0.875rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .create-btn:hover {
+            opacity: 0.9;
+        }
+
+        /* Stats Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border: 1px solid var(--slate-border);
+        }
+
+        .stat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .stat-icon.total {
+            background: var(--blue);
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .stat-label {
+            font-size: 0.875rem;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        /* Filter Modal */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-overlay.show {
+            display: flex;
+        }
+
+        .filter-modal {
+            background: var(--white);
+            border-radius: 12px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        .filter-modal-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--slate-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .filter-modal-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--slate);
+            padding: 0.5rem;
+            border-radius: 6px;
+            transition: all 0.2s;
+        }
+
+        .close-modal:hover {
+            background: var(--slate-light);
+            color: var(--text);
+        }
+
+        .filter-modal-body {
+            padding: 1.5rem;
+        }
+
+        .filters-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.25rem;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .filter-group label {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .filter-group input,
+        .filter-group select {
+            padding: 0.75rem 0.875rem;
+            border: 1px solid var(--slate-border);
+            border-radius: 6px;
+            font-size: 0.875rem;
+            font-family: inherit;
+            background: var(--white);
+            color: var(--text);
+            transition: all 0.2s;
+        }
+
+        .filter-group input:focus,
+        .filter-group select:focus {
+            outline: none;
+            border-color: var(--green);
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+        }
+
+        .filter-modal-footer {
+            padding: 1.5rem;
+            border-top: 1px solid var(--slate-border);
+            display: flex;
+            gap: 0.75rem;
+            justify-content: flex-end;
+        }
+
+        .filter-btn {
+            padding: 0.625rem 1.25rem;
+            border-radius: 6px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+            font-family: inherit;
+        }
+
+        .filter-btn.clear {
+            background: var(--white);
+            color: var(--text-light);
+            border: 1px solid var(--slate-border);
+        }
+
+        .filter-btn.clear:hover {
+            background: var(--slate-light);
+        }
+
+        .filter-btn.apply {
+            background: var(--green);
+            color: var(--white);
+        }
+
+        .filter-btn.apply:hover {
+            opacity: 0.9;
+        }
+
+        /* Table */
+        .table-container {
+            background: var(--white);
+            border-radius: 8px;
+            border: 1px solid var(--slate-border);
+            overflow: hidden;
+        }
+
+        .table-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--slate-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .table-header-left {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .table-title {
+            font-size: 1.125rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .table-meta {
+            font-size: 0.8125rem;
+            color: var(--slate);
+        }
+
+        .table-header-right {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex: 1;
+            justify-content: flex-end;
+        }
+
+        .table-search {
+            flex: 1;
+            max-width: 400px;
+        }
+
+        .table-search input {
+            width: 100%;
+            padding: 0.625rem 1rem;
+            padding-left: 2.5rem;
+            border: 1px solid var(--slate-border);
+            border-radius: 6px;
+            font-size: 0.875rem;
+            font-family: inherit;
+            background: var(--white);
+            color: var(--text);
+            transition: all 0.2s;
+        }
+
+        .table-search input:focus {
+            outline: none;
+            border-color: var(--green);
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+        }
+
+        .search-wrapper {
+            position: relative;
+            width: 100%;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 0.75rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--slate);
+            pointer-events: none;
+        }
+
+        .table-actions {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .table-action-btn {
+            padding: 0.5rem 1rem;
+            border: 1px solid var(--slate-border);
+            background: var(--white);
+            border-radius: 6px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .table-action-btn:hover {
+            border-color: var(--green);
+            color: var(--green);
+        }
+
+        /* Export Dropdown */
+        .export-dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .dropdown-arrow {
+            transition: transform 0.2s;
+        }
+
+        .export-menu {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: var(--white);
+            border: 1px solid var(--slate-border);
+            border-radius: 6px;
+            min-width: 180px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            display: none;
+            z-index: 1000;
+            overflow: hidden;
+            margin-top: 0.5rem;
+        }
+
+        .export-menu.show {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .export-option {
+            padding: 0.75rem 1rem;
+            border: none;
+            background: var(--white);
+            color: var(--text);
+            text-align: left;
+            font-size: 0.875rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            border-bottom: 1px solid var(--slate-border);
+            font-weight: 500;
+            font-family: inherit;
+        }
+
+        .export-option:last-child {
+            border-bottom: none;
+        }
+
+        .export-option:hover {
+            background: var(--slate-light);
+            color: var(--green);
+        }
+
+        /* Scrollable table wrapper */
+        .table-wrapper {
+            max-height: 600px;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            border: 1px solid var(--slate-border);
+        }
+
+        thead {
+            background: var(--slate-light);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        th {
+            padding: 1rem 1.5rem;
+            text-align: left;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--text);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            background: var(--slate-light);
+            border: 1px solid var(--slate-border);
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        tbody tr {
+            border: 1px solid var(--slate-border);
+            transition: all 0.2s;
+        }
+
+        tbody tr:hover {
+            background: var(--slate-light);
+        }
+
+        td {
+            padding: 1.25rem 1.5rem;
+            font-size: 0.875rem;
+            color: var(--text);
+            border: 1px solid var(--slate-border);
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 400;
+            letter-spacing: 0.01em;
+        }
+
+        .iar-number {
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 600;
+            color: var(--green);
+            letter-spacing: 0.02em;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .action-btn {
+            padding: 0.5rem;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            border-radius: 6px;
+            transition: all 0.2s;
+            color: var(--text-light);
+        }
+
+        .action-btn:hover {
+            background: var(--slate-light);
+            color: var(--text);
+        }
+
+        .action-btn.view:hover {
+            background: #dbeafe;
+            color: var(--blue);
+        }
+
+        .action-btn.edit:hover {
+            background: #fef3c7;
+            color: #d97706;
+        }
+
+        .action-btn.delete:hover {
+            background: #fee2e2;
+            color: #ef4444;
+        }
+
+        /* No results message */
+        .no-results {
+            padding: 3rem;
+            text-align: center;
+            color: var(--slate);
+        }
+
+        .no-results svg {
+            width: 48px;
+            height: 48px;
+            margin: 0 auto 1rem;
+            opacity: 0.5;
+        }
+
+        /* Active filter badge */
+        .filter-badge {
+            background: var(--green);
+            color: var(--white);
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.625rem;
+            font-weight: 600;
+            margin-left: 0.25rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .sidebar {
+                width: 240px;
+            }
+            
+            .main-content {
+                padding: 1.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                position: fixed;
+                left: -280px;
+                transition: left 0.3s;
+                z-index: 1000;
+            }
+
+            .sidebar.open {
+                left: 0;
+            }
+
+            .header-top {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .create-btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .table-wrapper {
+                overflow-x: auto;
+            }
+
+            table {
+                min-width: 800px;
+            }
+
+            .table-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .table-header-right {
+                width: 100%;
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .table-search {
+                max-width: 100%;
+            }
+
+            .table-actions {
+                width: 100%;
+                justify-content: flex-start;
+            }
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--slate-light);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--slate-border);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--slate);
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-section">
+                    <div class="logo">GSS</div>
+                    <div class="logo-text">
+                        <h1>DENR GSS</h1>
+                        <p>Tracking System</p>
+                    </div>
+                </div>
+            </div>
+
+            <nav class="nav-menu">
+                <div class="nav-section">
+                    <div class="nav-section-title">Main</div>
+                    <div class="nav-item">
+                        <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+                        </svg>
+                        <span class="nav-text">Dashboard</span>
+                    </div>
+                    <div class="nav-item">
+                        <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4"/>
+                        </svg>
+                        <span class="nav-text">Inventory</span>
+                    </div>
+                </div>
+
+                <div class="nav-section">
+                    <div class="nav-section-title">Forms & Reports</div>
+                    <div class="nav-item active">
+                        <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                        </svg>
+                        <span class="nav-text">IAR</span>
+                    </div>
+                    <div class="nav-item">
+                        <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/>
+                        </svg>
+                        <span class="nav-text">RIS</span>
+                    </div>
+                    <div class="nav-item">
+                        <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                        </svg>
+                        <span class="nav-text">RSMI</span>
+                    </div>
+                    <div class="nav-item">
+                        <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                        </svg>
+                        <span class="nav-text">ICS</span>
+                    </div>
+                    <div class="nav-item">
+                        <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+                        </svg>
+                        <span class="nav-text">RSEPI</span>
+                    </div>
+                    <div class="nav-item">
+                        <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                        </svg>
+                        <span class="nav-text">PAR</span>
+                    </div>
+                </div>
+
+                <div class="nav-section">
+                    <div class="nav-section-title">Analytics</div>
+                    <div class="nav-item">
+                        <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 8v8m-4-5v5m-4-2v2m-2 4h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                        </svg>
+                        <span class="nav-text">Reports Dashboard</span>
+                    </div>
+                    <div class="nav-item">
+                        <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                        </svg>
+                        <span class="nav-text">Export Data</span>
+                    </div>
+                </div>
+
+                <div class="nav-section">
+                    <div class="nav-section-title">Settings</div>
+                    <div class="nav-item">
+                        <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                        </svg>
+                        <span class="nav-text">Configuration</span>
+                    </div>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="user-avatar">EB</div>
+                    <div class="user-info">
+                        <h4>EJ Boteros</h4>
+                        <p>CDD Officer</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="page-header">
+                <div class="header-top">
+                    <div>
+                        <h1 class="page-title">Inspection and Acceptance Reports</h1>
+                    </div>
+                    <button class="create-btn" onclick="window.location.href='iar-form.html'">
+                        <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+                        </svg>
+                        Create New IAR
+                    </button>
+                </div>
+            </div>
+
+            <!-- Statistics Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <div>
+                            <div class="stat-value" id="totalCount">127</div>
+                            <div class="stat-label">Total IARs</div>
+                        </div>
+                        <div class="stat-icon total">
+                            <svg width="24" height="24" fill="none" stroke="white" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Table with Header -->
+            <div class="table-container">
+                <div class="table-header">
+                    <div class="table-header-left">
+                        <h3 class="table-title">Recent IAR Submissions</h3>
+                        <div class="table-meta">
+                            Showing <strong id="showingCount">13</strong> of <strong id="totalTableCount">127</strong> entries
+                        </div>
+                    </div>
+
+                    <div class="table-header-right">
+                        <div class="table-search">
+                            <div class="search-wrapper">
+                                <svg class="search-icon" width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                                </svg>
+                                <input type="text" id="tableSearch" placeholder="Search by IAR Number, Supplier, or PO Number..." oninput="handleSearch()">
+                            </div>
+                        </div>
+
+                        <div class="table-actions">
+                            <button class="table-action-btn" type="button" onclick="openFilterModal()">
+                                <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"/>
+                                </svg>
+                                Filter
+                                <span class="filter-badge" id="filterBadge" style="display: none;">0</span>
+                            </button>
+
+                            <div class="export-dropdown">
+                                <button class="table-action-btn" type="button" onclick="toggleExportMenu()">
+                                    <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                                    </svg>
+                                    Export
+                                </button>
+
+                                <div class="export-menu" id="exportMenu">
+                                    <button class="export-option" type="button" onclick="exportToExcel()">
+                                        <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24">
+                                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6z"/>
+                                        </svg>
+                                        Export to Excel
+                                    </button>
+
+                                    <button class="export-option" type="button" onclick="exportToPDF()">
+                                        <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24">
+                                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-8-6z"/>
+                                        </svg>
+                                        Export to PDF
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>IAR No.</th>
+                                <th>Date</th>
+                                <th>Supplier</th>
+                                <th>PO Number</th>
+                                <th>Office</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tableBody">
+                            <!-- Table rows will be dynamically generated -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Filter Modal -->
+    <div class="modal-overlay" id="filterModal">
+        <div class="filter-modal">
+            <div class="filter-modal-header">
+                <h3 class="filter-modal-title">Filter IAR Records</h3>
+                <button class="close-modal" onclick="closeFilterModal()">
+                    <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="filter-modal-body">
+                <div class="filters-grid">
+                    <div class="filter-group">
+                        <label>Date From</label>
+                        <input type="date" id="filterDateFrom">
+                    </div>
+                    <div class="filter-group">
+                        <label>Date To</label>
+                        <input type="date" id="filterDateTo">
+                    </div>
+                    <div class="filter-group">
+                        <label>Department</label>
+                        <select id="filterDepartment">
+                            <option value="">All Departments</option>
+                            <option value="CDD">CDD</option>
+                            <option value="Admin">Admin</option>
+                            <option value="Finance">Finance</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="filter-modal-footer">
+                <button class="filter-btn clear" onclick="clearFilters()">Clear Filters</button>
+                <button class="filter-btn apply" onclick="applyFilters()">Apply Filters</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Sample data
+        const allData = [
+            { iarNo: '25-03-040', date: '2025-03-07', dateDisplay: 'March 7, 2025', supplier: 'RASA Surveying Instruments', prNumber: '24-101-12-283', department: 'CDD' },
+            { iarNo: '25-03-039', date: '2025-03-05', dateDisplay: 'March 5, 2025', supplier: 'ABC Equipment Corp.', prNumber: '24-101-12-275', department: 'Admin' },
+            { iarNo: '25-03-038', date: '2025-03-03', dateDisplay: 'March 3, 2025', supplier: 'XYZ Office Supplies', prNumber: '24-101-12-268', department: 'Finance' },
+            { iarNo: '25-03-037', date: '2025-03-01', dateDisplay: 'March 1, 2025', supplier: 'DEF Technology Solutions', prNumber: '24-101-12-255', department: 'CDD' },
+            { iarNo: '25-02-036', date: '2025-02-28', dateDisplay: 'February 28, 2025', supplier: 'Green Earth Supplies', prNumber: '24-101-12-243', department: 'Admin' },
+            { iarNo: '25-02-035', date: '2025-02-26', dateDisplay: 'February 26, 2025', supplier: 'Tech Solutions Inc.', prNumber: '24-101-12-238', department: 'CDD' },
+            { iarNo: '25-02-034', date: '2025-02-24', dateDisplay: 'February 24, 2025', supplier: 'Office Depot Manila', prNumber: '24-101-12-232', department: 'Finance' },
+            { iarNo: '25-02-033', date: '2025-02-22', dateDisplay: 'February 22, 2025', supplier: 'Manila Hardware', prNumber: '24-101-12-225', department: 'Admin' },
+            { iarNo: '25-02-032', date: '2025-02-20', dateDisplay: 'February 20, 2025', supplier: 'Printing Solutions Co.', prNumber: '24-101-12-218', department: 'CDD' },
+            { iarNo: '25-02-031', date: '2025-02-18', dateDisplay: 'February 18, 2025', supplier: 'Environmental Tech Corp.', prNumber: '24-101-12-210', department: 'Finance' },
+            { iarNo: '25-02-030', date: '2025-02-16', dateDisplay: 'February 16, 2025', supplier: 'National Supplies Ltd.', prNumber: '24-101-12-205', department: 'Admin' },
+            { iarNo: '25-02-029', date: '2025-02-14', dateDisplay: 'February 14, 2025', supplier: 'Prime Equipment Trading', prNumber: '24-101-12-198', department: 'CDD' },
+            { iarNo: '25-02-028', date: '2025-02-12', dateDisplay: 'February 12, 2025', supplier: 'Metro Supplies Inc.', prNumber: '24-101-12-192', department: 'Finance' }
+        ];
+
+        let filteredData = [...allData];
+        let currentSearch = '';
+
+        // Handle search input
+        function handleSearch() {
+            currentSearch = document.getElementById('tableSearch').value.toLowerCase();
+            applyAllFilters();
+        }
+
+        function getDownloadTimestamp() {
+            const now = new Date();
+
+            const yyyy = now.getFullYear();
+            const mm = String(now.getMonth() + 1).padStart(2, '0');
+            const dd = String(now.getDate()).padStart(2, '0');
+            const hh = String(now.getHours()).padStart(2, '0');
+            const min = String(now.getMinutes()).padStart(2, '0');
+
+            // Format: 2026-02-02_14-35
+            return `${yyyy}-${mm}-${dd}_${hh}-${min}`;
+        }
+
+
+        // Initialize table
+        function renderTable(data) {
+            const tbody = document.getElementById('tableBody');
+            
+            if (data.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="6">
+                            <div class="no-results">
+                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                                <p>No records found matching your filters</p>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            tbody.innerHTML = data.map(row => `
+                <tr>
+                    <td><span class="iar-number">${row.iarNo}</span></td>
+                    <td>${row.dateDisplay}</td>
+                    <td>${row.supplier}</td>
+                    <td>${row.prNumber}</td>
+                    <td>${row.department}</td>
+                    <td>
+                        <div class="action-buttons">
+                            <button class="action-btn view" title="View">
+                                <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                                </svg>
+                            </button>
+                            <button class="action-btn edit" title="Edit">
+                                <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+                                </svg>
+                            </button>
+                            <button class="action-btn delete" title="Delete">
+                                <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+
+            // Update counts
+            document.getElementById('showingCount').textContent = data.length;
+            document.getElementById('totalTableCount').textContent = allData.length;
+        }
+
+        // Apply all filters (search + modal filters)
+        function applyAllFilters() {
+            const dateFrom = document.getElementById('filterDateFrom').value;
+            const dateTo = document.getElementById('filterDateTo').value;
+            const department = document.getElementById('filterDepartment').value;
+
+            filteredData = allData.filter(row => {
+                // Search filter
+                const matchesSearch = !currentSearch || 
+                    row.iarNo.toLowerCase().includes(currentSearch) ||
+                    row.supplier.toLowerCase().includes(currentSearch) ||
+                    row.prNumber.toLowerCase().includes(currentSearch);
+
+                // Date from filter
+                const matchesDateFrom = !dateFrom || row.date >= dateFrom;
+
+                // Date to filter
+                const matchesDateTo = !dateTo || row.date <= dateTo;
+
+                // Department filter
+                const matchesDepartment = !department || row.department === department;
+
+                return matchesSearch && matchesDateFrom && matchesDateTo && matchesDepartment;
+            });
+
+            renderTable(filteredData);
+            updateFilterBadge();
+        }
+
+        // Filter modal functions
+        function openFilterModal() {
+            document.getElementById('filterModal').classList.add('show');
+        }
+
+        function closeFilterModal() {
+            document.getElementById('filterModal').classList.remove('show');
+        }
+
+        function clearFilters() {
+            document.getElementById('filterDateFrom').value = '';
+            document.getElementById('filterDateTo').value = '';
+            document.getElementById('filterDepartment').value = '';
+            
+            applyAllFilters();
+            closeFilterModal();
+        }
+
+        function applyFilters() {
+            applyAllFilters();
+            closeFilterModal();
+        }
+
+        function updateFilterBadge() {
+            let activeFilters = 0;
+            
+            if (currentSearch) activeFilters++;
+            if (document.getElementById('filterDateFrom').value) activeFilters++;
+            if (document.getElementById('filterDateTo').value) activeFilters++;
+            if (document.getElementById('filterDepartment').value) activeFilters++;
+
+            const badge = document.getElementById('filterBadge');
+            if (activeFilters > 0) {
+                badge.textContent = activeFilters;
+                badge.style.display = 'inline-flex';
+            } else {
+                badge.style.display = 'none';
+            }
+        }
+
+        // Toggle export menu
+        function toggleExportMenu() {
+            const menu = document.getElementById('exportMenu');
+            menu.classList.toggle('show');
+        }
+
+        // Close export menu when clicking outside
+        document.addEventListener('click', function(event) {
+            const exportDropdown = document.querySelector('.export-dropdown');
+            const menu = document.getElementById('exportMenu');
+            const modal = document.getElementById('filterModal');
+            
+            if (exportDropdown && !exportDropdown.contains(event.target)) {
+                menu.classList.remove('show');
+            }
+
+            // Close modal when clicking outside
+            if (event.target === modal) {
+                closeFilterModal();
+            }
+        });
+
+        // Export to Excel
+        function exportToExcel() {
+            const rows = [];
+            
+            // Get header
+            const headers = ['IAR No.', 'Date', 'Supplier', 'PO Number', 'Office'];
+            rows.push(headers);
+            
+            // Get filtered data
+            filteredData.forEach(row => {
+                rows.push([
+                    row.iarNo,
+                    row.dateDisplay,
+                    row.supplier,
+                    row.prNumber,
+                    row.department
+                ]);
+            });
+            
+            // Create workbook
+            const worksheet = XLSX.utils.aoa_to_sheet(rows);
+            
+            // Set column widths
+            const colWidths = [
+                { wch: 15 },  // IAR No.
+                { wch: 18 },  // Date
+                { wch: 30 },  // Supplier
+                { wch: 18 },  // PR Number
+                { wch: 15 }   // Department
+            ];
+            worksheet['!cols'] = colWidths;
+            
+            const workbook = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(workbook, worksheet, 'IAR Submissions');
+            const timestamp = getDownloadTimestamp();
+            XLSX.writeFile(
+                workbook,
+                `IAR_Recent_Submissions_${timestamp}.xlsx`
+            );
+
+            
+            document.getElementById('exportMenu').classList.remove('show');
+        }
+
+        // Export to PDF
+        function exportToPDF() {
+            // Create a wrapper div with styling
+            const element = document.createElement('div');
+            element.style.padding = '20px';
+            element.style.backgroundColor = '#ffffff';
+            
+            // Add title
+            const title = document.createElement('h2');
+            title.textContent = 'Inspection and Acceptance Reports';
+            title.style.marginBottom = '20px';
+            title.style.textAlign = 'center';
+            title.style.fontFamily = 'Arial, sans-serif';
+            element.appendChild(title);
+            
+            // Create table
+            const table = document.createElement('table');
+            table.style.width = '100%';
+            table.style.borderCollapse = 'collapse';
+            table.style.fontFamily = 'Arial, sans-serif';
+            table.style.fontSize = '10px';
+
+            // Add header
+            const thead = document.createElement('thead');
+            const headerRow = document.createElement('tr');
+            ['IAR No.', 'Date', 'Supplier', 'PO Number', 'Office'].forEach(header => {
+                const th = document.createElement('th');
+                th.textContent = header;
+                th.style.backgroundColor = '#f1f5f9';
+                th.style.border = '1px solid #000';
+                th.style.padding = '8px';
+                th.style.textAlign = 'left';
+                th.style.fontWeight = 'bold';
+                headerRow.appendChild(th);
+            });
+            thead.appendChild(headerRow);
+            table.appendChild(thead);
+
+            // Add body
+            const tbody = document.createElement('tbody');
+            filteredData.forEach((row, index) => {
+                const tr = document.createElement('tr');
+                if (index % 2 === 0) {
+                    tr.style.backgroundColor = '#f9fafb';
+                }
+                
+                [row.iarNo, row.dateDisplay, row.supplier, row.prNumber, row.department].forEach(cell => {
+                    const td = document.createElement('td');
+                    td.textContent = cell;
+                    td.style.border = '1px solid #000';
+                    td.style.padding = '8px';
+                    tr.appendChild(td);
+                });
+                
+                tbody.appendChild(tr);
+            });
+            table.appendChild(tbody);
+            
+            element.appendChild(table);
+            
+            // PDF options
+            const options = {
+                margin: 10,
+                filename: `IAR_Report_${new Date().toISOString().split('T')[0]}.pdf`,
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2 },
+                jsPDF: { orientation: 'landscape', unit: 'mm', format: 'a4' }
+            };
+            
+            html2pdf().set(options).from(element).save();
+            
+            document.getElementById('exportMenu').classList.remove('show');
+        }
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            renderTable(filteredData);
+        });
+    </script>
+</body>
+</html>

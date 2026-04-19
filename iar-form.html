@@ -1,0 +1,2468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DENR GSS - Multi-Office IAR Form</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --blue: #2563eb;
+            --green: #10b981;
+            --slate: #64748b;
+            --slate-light: #f1f5f9;
+            --slate-border: #e2e8f0;
+            --white: #ffffff;
+            --text: #0f172a;
+            --text-light: #475569;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--slate-light);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        .app-container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 260px;
+            background: var(--white);
+            border-right: 1px solid var(--slate-border);
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            height: 100vh;
+            left: 0;
+            top: 0;
+            z-index: 100;
+        }
+
+        .sidebar-header {
+            padding: 2rem 1.5rem;
+            border-bottom: 1px solid var(--slate-border);
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .logo {
+            width: 40px;
+            height: 40px;
+            background: var(--green);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 700;
+            font-size: 1rem;
+            color: var(--white);
+        }
+
+        .logo-text h1 {
+            font-size: 1.125rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .logo-text p {
+            font-size: 0.75rem;
+            color: var(--slate);
+        }
+
+        .nav-menu {
+            flex: 1;
+            padding: 1.5rem 0;
+            overflow-y: auto;
+            overflow-x: hidden;
+            max-height: calc(100vh - 150px);
+        }
+
+        .nav-section {
+            margin-bottom: 1.5rem;
+        }
+
+        .nav-section-title {
+            padding: 0 1.5rem;
+            font-size: 0.6875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--slate);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .nav-item {
+            padding: 0.625rem 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            cursor: pointer;
+            color: var(--text-light);
+            font-size: 0.875rem;
+            transition: all 0.2s;
+        }
+
+        .nav-item:hover {
+            background: var(--slate-light);
+            color: var(--text);
+        }
+
+        .nav-item.active {
+            background: var(--slate-light);
+            color: var(--green);
+            font-weight: 500;
+        }
+
+        .nav-icon {
+            width: 18px;
+            height: 18px;
+        }
+
+        .sidebar-footer {
+            padding: 1.5rem;
+            border-top: 1px solid var(--slate-border);
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .user-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 6px;
+            background: var(--green);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.75rem;
+            color: var(--white);
+        }
+
+        .user-info h4 {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .user-info p {
+            font-size: 0.75rem;
+            color: var(--slate);
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 2rem;
+            margin-left: 260px;
+        }
+
+        .page-header {
+            margin-bottom: 2rem;
+        }
+
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.8125rem;
+            color: var(--slate);
+            margin-bottom: 0.75rem;
+        }
+
+        .page-title {
+            font-size: 1.875rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 0.5rem;
+        }
+
+        .page-subtitle {
+            color: var(--text-light);
+            font-size: 0.9375rem;
+        }
+
+        /* Form Container */
+        .form-container {
+            background: var(--white);
+            border-radius: 8px;
+            border: 1px solid var(--slate-border);
+        }
+
+        .form-header {
+            background: var(--green);
+            color: var(--white);
+            padding: 1.5rem 2rem;
+            border-radius: 8px 8px 0 0;
+        }
+
+        .form-header h2 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .form-header p {
+            font-size: 0.875rem;
+            opacity: 0.9;
+        }
+
+        .form-body {
+            padding: 2rem;
+        }
+
+        .form-section {
+            margin-bottom: 2rem;
+        }
+
+        .form-section:last-child {
+            margin-bottom: 0;
+        }
+
+        .section-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 1.25rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--slate-border);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.25rem;
+        }
+
+        .form-grid.two-col {
+            grid-template-columns: repeat(4, 1fr);
+        }
+
+        .form-grid.two-col {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            font-weight: 500;
+            color: var(--text);
+            font-size: 0.875rem;
+        }
+
+        .required {
+            color: var(--green);
+        }
+
+        input, select, textarea {
+            padding: 0.625rem 0.875rem;
+            border: 1px solid var(--slate-border);
+            border-radius: 6px;
+            font-size: 0.875rem;
+            font-family: 'Inter', sans-serif;
+            background: var(--white);
+            color: var(--text);
+            transition: all 0.2s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--green);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        /* Office Checkbox Container */
+        .office-dropdown {
+            position: relative;
+            width: 100%;
+        }
+
+        .office-dropdown-trigger {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            padding: 0.625rem 0.875rem;
+            border: 1px solid var(--slate-border);
+            border-radius: 6px;
+            background: var(--white);
+            cursor: pointer;
+            font-size: 0.875rem;
+            color: var(--text);
+            transition: all 0.2s;
+        }
+
+        .office-dropdown-trigger:focus {
+            outline: none;
+            border-color: var(--green);
+        }
+
+        .office-dropdown-text {
+            color: var(--text);
+            font-weight: 500;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .office-dropdown-caret {
+            color: var(--slate);
+            font-size: 0.9rem;
+            flex-shrink: 0;
+        }
+
+        .office-dropdown-panel {
+            position: absolute;
+            top: calc(100% + 8px);
+            left: 0;
+            width: 100%;
+            background: var(--white);
+            border: 1px solid var(--slate-border);
+            border-radius: 8px;
+            box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12);
+            z-index: 50;
+            display: none;
+            overflow: hidden;
+        }
+
+        .office-dropdown.open .office-dropdown-panel {
+            display: block;
+        }
+
+        .office-dropdown-search {
+            padding: 0.75rem;
+            border-bottom: 1px solid var(--slate-border);
+            background: var(--slate-light);
+        }
+
+        .office-dropdown-search input {
+            width: 100%;
+            padding: 0.625rem 0.875rem;
+            border: 1px solid var(--slate-border);
+            border-radius: 6px;
+            font-size: 0.875rem;
+            font-family: 'Inter', sans-serif;
+            background: var(--white);
+            color: var(--text);
+        }
+
+        .office-dropdown-search input:focus {
+            outline: none;
+            border-color: var(--green);
+        }
+
+        /* Reuse your checkbox styles but make it dropdown-friendly */
+        .office-checkbox-container--dropdown {
+            background: transparent;
+            border: none;
+            border-radius: 0;
+            padding: 0.75rem;
+            max-height: 280px;
+            overflow: auto;
+            display: grid;
+            grid-template-columns: 1fr; /* single column inside dropdown */
+            gap: 0.5rem;
+        }
+
+        .office-checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 0.625rem;
+        }
+
+        .office-checkbox-group input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
+            accent-color: var(--green);
+        }
+
+        .office-checkbox-group label {
+            cursor: pointer;
+            font-weight: 400;
+            font-size: 0.875rem;
+            color: var(--text);
+        }
+
+        .office-sub-item {
+            padding-left: 1.5rem;
+        }
+
+        .office-sub-item label {
+            font-size: 0.8125rem;
+            color: var(--text-light);
+        }
+
+        .office-dropdown-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 0.5rem;
+            padding: 0.75rem;
+            border-top: 1px solid var(--slate-border);
+            background: var(--slate-light);
+        }
+
+        .office-mini-btn {
+            background: var(--white);
+            border: 1px solid var(--slate-border);
+            color: var(--text);
+            padding: 0.4rem 0.7rem;
+            border-radius: 6px;
+            font-size: 0.8125rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .office-mini-btn:hover {
+            border-color: var(--green);
+        }
+
+        /* Classification Badges */
+        .classification-badge {
+            display: inline-block;
+            padding: 0.375rem 0.625rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            margin-top: 0.5rem;
+        }
+
+        .classification-ics {
+            background: #fef3c7;
+            color: #92400e;
+            border: 1px solid #fde68a;
+        }
+
+        .classification-stock {
+            background: #dbeafe;
+            color: #1e40af;
+            border: 1px solid #bfdbfe;
+        }
+
+        .classification-property {
+            background: #d1fae5;
+            color: #065f46;
+            border: 1px solid #a7f3d0;
+        }
+
+        /* Unit Tracking Section */
+        .unit-tracking-section {
+            background: var(--white);
+            border: 1px dashed var(--slate-border);
+            border-radius: 6px;
+            padding: 1rem;
+            margin-top: 1rem;
+            display: none;
+        }
+
+        .unit-tracking-section.show {
+            display: block;
+        }
+
+        .unit-tracking-title {
+            font-weight: 600;
+            color: var(--text);
+            font-size: 0.875rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .unit-input-group {
+            background: var(--slate-light);
+            border: 1px solid var(--slate-border);
+            border-radius: 6px;
+            padding: 0.75rem;
+            margin-bottom: 0.625rem;
+        }
+
+        .unit-input-group label {
+            font-weight: 500;
+            margin-bottom: 0.375rem;
+        }
+
+        .unit-input-group input {
+            width: 100%;
+        }
+
+        /* Items */
+        .add-item-btn {
+            background: var(--green);
+            color: var(--white);
+            border: none;
+            padding: 0.625rem 1.25rem;
+            border-radius: 6px;
+            font-weight: 500;
+            font-size: 0.875rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .add-item-btn:hover {
+            background: var(--blue);
+        }
+
+        .item-card {
+            background: var(--white);
+            padding: 1.25rem;
+            border-radius: 6px;
+            border: 1px solid var(--slate-border);
+            margin-bottom: 0.75rem;
+        }
+
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .item-number {
+            background: var(--green);
+            color: var(--white);
+            padding: 0.25rem 0.625rem;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 0.75rem;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .remove-item-btn {
+            background: transparent;
+            border: 1px solid var(--slate-border);
+            color: var(--slate);
+            padding: 0.375rem 0.75rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.8125rem;
+            transition: all 0.2s;
+        }
+
+        .remove-item-btn:hover {
+            background: #fee2e2;
+            border-color: #ef4444;
+            color: #dc2626;
+        }
+
+        /* Acceptance Section */
+        .acceptance-section {
+            background: var(--slate-light);
+            padding: 1.5rem;
+            border-radius: 6px;
+            margin: 2rem 0;
+            border: 1px solid var(--slate-border);
+        }
+
+        .checkbox-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 0.625rem;
+        }
+
+        .checkbox-item input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+            accent-color: var(--green);
+        }
+
+        .checkbox-item label {
+            font-weight: 400;
+            cursor: pointer;
+        }
+
+        .partial-input {
+            margin-left: 1.75rem;
+            margin-top: 0.5rem;
+        }
+
+        /* Signature Section */
+        .signature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.25rem;
+            margin-top: 1.25rem;
+        }
+
+        .signature-box {
+            background: var(--white);
+            padding: 1.25rem;
+            border-radius: 6px;
+            border: 1px dashed var(--slate-border);
+        }
+
+        .signature-box h4 {
+            font-size: 0.8125rem;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* Form Actions */
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 0.75rem;
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--slate-border);
+        }
+
+        .btn {
+            padding: 0.625rem 1.5rem;
+            border-radius: 6px;
+            font-weight: 500;
+            font-size: 0.875rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+        }
+
+        .btn-secondary {
+            background: var(--slate-light);
+            color: var(--text);
+            border: 1px solid var(--slate-border);
+        }
+
+        .btn-secondary:hover {
+            background: var(--slate-border);
+        }
+
+        .btn-primary {
+            background: var(--green);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background: var(--green);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .sidebar {
+                width: 240px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                position: fixed;
+                left: -260px;
+                transition: left 0.3s;
+                z-index: 1000;
+            }
+
+            .sidebar.open {
+                left: 0;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .signature-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--slate-light);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--slate-border);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--slate);
+        }
+
+        .custom-description-note {
+            font-size: 0.75rem;
+            color: var(--slate);
+            margin-top: 0.25rem;
+        }
+
+        /* UACS Searchable Dropdown Styles */
+        .uacs-dropdown {
+            position: relative;
+            width: 100%;
+        }
+
+        .uacs-dropdown-trigger {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            padding: 0.625rem 0.875rem;
+            border: 1px solid var(--slate-border);
+            border-radius: 6px;
+            background: var(--white);
+            cursor: pointer;
+            font-size: 0.875rem;
+            color: var(--text);
+            transition: all 0.2s;
+        }
+
+        .uacs-dropdown-trigger:hover {
+            border-color: var(--green);
+        }
+
+        .uacs-dropdown-text {
+            color: var(--slate);
+            font-weight: 400;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            flex: 1;
+            text-align: left;
+        }
+
+        .uacs-dropdown-text.has-value {
+            color: var(--text);
+            font-weight: 500;
+        }
+
+        .uacs-dropdown-caret {
+            color: var(--slate);
+            font-size: 0.9rem;
+            flex-shrink: 0;
+            transition: transform 0.2s;
+        }
+
+        .uacs-dropdown.open .uacs-dropdown-caret {
+            transform: rotate(180deg);
+        }
+
+        .uacs-dropdown-panel {
+            position: absolute;
+            top: calc(100% + 8px);
+            left: 0;
+            width: 100%;
+            background: var(--white);
+            border: 1px solid var(--slate-border);
+            border-radius: 8px;
+            box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12);
+            z-index: 1000;
+            display: none;
+            overflow: hidden;
+        }
+
+        .uacs-dropdown.open .uacs-dropdown-panel {
+            display: block;
+        }
+
+        .uacs-dropdown-search {
+            padding: 0.75rem;
+            border-bottom: 1px solid var(--slate-border);
+            background: var(--slate-light);
+        }
+
+        .uacs-dropdown-search input {
+            width: 100%;
+            padding: 0.625rem 0.875rem;
+            border: 1px solid var(--slate-border);
+            border-radius: 6px;
+            font-size: 0.875rem;
+            font-family: 'Inter', sans-serif;
+            background: var(--white);
+            color: var(--text);
+        }
+
+        .uacs-dropdown-search input:focus {
+            outline: none;
+            border-color: var(--green);
+        }
+
+        .uacs-dropdown-list {
+            padding: 0.5rem;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .uacs-dropdown-item {
+            padding: 0.625rem 0.875rem;
+            cursor: pointer;
+            transition: background 0.15s;
+            border-radius: 4px;
+            margin-bottom: 0.25rem;
+        }
+
+        .uacs-dropdown-item:hover {
+            background: #dbeafe;
+        }
+
+        .uacs-dropdown-item-main {
+            font-size: 0.875rem;
+            color: var(--text);
+            margin-bottom: 0.125rem;
+        }
+
+        .uacs-dropdown-item-sub {
+            font-size: 0.75rem;
+            color: var(--slate);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .uacs-dropdown-empty {
+            padding: 2rem 1rem;
+            text-align: center;
+            color: var(--slate);
+            font-size: 0.875rem;
+        }
+
+        .category-group {
+            margin-bottom: 0.5rem;
+        }
+
+        .category-group:last-child {
+            margin-bottom: 0;
+        }
+
+        .category-main {
+            padding: 0.5rem 0.875rem;
+            background: var(--slate-light);
+            font-weight: 600;
+            font-size: 0.75rem;
+            color: var(--slate);
+            text-transform: uppercase;
+            letter-spacing: 0.025em;
+            border-radius: 4px;
+            margin-bottom: 0.25rem;
+        }
+
+        .category-sub {
+            padding: 0.625rem 0.875rem 0.625rem 1.5rem;
+            cursor: pointer;
+            transition: background 0.15s;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-radius: 4px;
+            margin-bottom: 0.125rem;
+        }
+
+        .category-sub:hover {
+            background: #dbeafe;
+        }
+
+        .category-sub-name {
+            font-size: 0.875rem;
+            color: var(--text);
+            flex: 1;
+        }
+
+        .category-sub-code {
+            font-size: 0.75rem;
+            font-family: 'JetBrains Mono', monospace;
+            color: #2563eb;
+            background: #dbeafe;
+            padding: 0.125rem 0.375rem;
+            border-radius: 3px;
+            margin-left: 0.5rem;
+        }
+
+        /* Summary Table Styles */
+        .summary-section {
+            background: var(--white);
+            border-radius: 8px;
+            border: 1px solid var(--slate-border);
+            padding: 2rem;
+            margin: 2rem 0;
+            display: none;
+        }
+
+        .summary-section.show {
+            display: block;
+        }
+
+        .summary-section h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 1.25rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--slate-border);
+        }
+
+        .summary-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.875rem;
+        }
+
+        .summary-table thead {
+            background: var(--slate-light);
+        }
+
+        .summary-table th {
+            padding: 0.75rem 1rem;
+            text-align: left;
+            font-weight: 600;
+            color: var(--text);
+            border: 1px solid var(--slate-border);
+        }
+
+        .summary-table td {
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--slate-border);
+            color: var(--text-light);
+        }
+
+        .summary-table tbody tr:hover {
+            background: var(--slate-light);
+        }
+
+        .summary-table tfoot {
+            background: #f0fdf4;
+            font-weight: 600;
+        }
+
+        .summary-table tfoot td {
+            color: var(--text);
+            border-top: 2px solid var(--green);
+        }
+
+        .office-badge {
+            display: inline-block;
+            padding: 0.25rem 0.5rem;
+            background: var(--green);
+            color: var(--white);
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .office-section {
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: var(--slate-light);
+            border-radius: 8px;
+            border: 1px solid var(--slate-border);
+        }
+
+        .office-section-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-weight: 600;
+            font-size: 1rem;
+            color: var(--text);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 2px solid var(--green);
+        }
+
+        .item-name {
+            font-weight: 500;
+            color: var(--text);
+        }
+
+        .item-description {
+            font-size: 0.75rem;
+            color: var(--slate);
+            margin-top: 0.125rem;
+        }
+
+        .empty-summary {
+            text-align: center;
+            padding: 3rem 1rem;
+            color: var(--slate);
+        }
+
+        .empty-summary svg {
+            width: 48px;
+            height: 48px;
+            margin: 0 auto 1rem;
+            opacity: 0.5;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-section">
+                    <div class="logo">GSS</div>
+                    <div class="logo-text">
+                        <h1>DENR GSS</h1>
+                        <p>Tracking System</p>
+                    </div>
+                </div>
+            </div>
+
+            <nav class="nav-menu">
+                <div class="nav-section">
+                    <div class="nav-section-title">Main</div>
+                    <div class="nav-item">
+                        <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+                        </svg>
+                        <span class="nav-text">Dashboard</span>
+                    </div>
+                    <div class="nav-item">
+                        <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4"/>
+                        </svg>
+                        <span class="nav-text">Inventory</span>
+                    </div>
+                </div>
+
+                <div class="nav-section">
+                    <div class="nav-section-title">Forms & Reports</div>
+                    <div class="nav-item active">
+                        <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                        </svg>
+                        <span class="nav-text">IAR</span>
+                    </div>
+                    <div class="nav-item">
+                        <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/>
+                        </svg>
+                        <span class="nav-text">RIS</span>
+                    </div>
+                    <div class="nav-item">
+                        <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                        </svg>
+                        <span class="nav-text">RSMI</span>
+                    </div>
+                    <div class="nav-item">
+                        <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                        </svg>
+                        <span class="nav-text">ICS</span>
+                    </div>
+                    <div class="nav-item">
+                        <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+                        </svg>
+                        <span class="nav-text">RSEPI</span>
+                    </div>
+                    <div class="nav-item">
+                        <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                        </svg>
+                        <span class="nav-text">PAR</span>
+                    </div>
+                </div>
+
+                <div class="nav-section">
+                    <div class="nav-section-title">Analytics</div>
+                    <div class="nav-item">
+                        <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 8v8m-4-5v5m-4-2v2m-2 4h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                        </svg>
+                        <span class="nav-text">Reports Dashboard</span>
+                    </div>
+                    <div class="nav-item">
+                        <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                        </svg>
+                        <span class="nav-text">Export Data</span>
+                    </div>
+                </div>
+
+                <div class="nav-section">
+                    <div class="nav-section-title">Settings</div>
+                    <div class="nav-item">
+                        <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                        </svg>
+                        <span class="nav-text">Configuration</span>
+                    </div>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="user-avatar">EB</div>
+                    <div class="user-info">
+                        <h4>EJ Boteros</h4>
+                        <p>CDD Officer</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="page-header">
+                <div class="breadcrumb">
+                    <span>Forms</span>
+                    <span>›</span>
+                    <span>IAR</span>
+                    <span>›</span>
+                    <span>New Entry</span>
+                </div>
+                <h1 class="page-title">Inspection and Acceptance Report</h1>
+                <p class="page-subtitle">Complete the form below to create a new IAR entry for procurement tracking</p>
+            </div>
+
+            <form class="form-container">
+                <div class="form-header">
+                    <h2>IAR Form - DENR Region 6, Iloilo City</h2>
+                    <p>Fill in all required fields to generate an inspection and acceptance report</p>
+                </div>
+
+                <div class="form-body">
+                    <!-- Basic Information -->
+                    <div class="form-section">
+                        <h3 class="section-title">Basic Information</h3>
+                        <div class="form-grid two-col">
+                            <div class="form-group">
+                                <label>IAR Number <span class="required">*</span></label>
+                                <input type="text" placeholder="Enter IAR number" required>
+                            </div>
+                            <div class="form-group">
+                                <label>IAR Date <span class="required">*</span></label>
+                                <input type="date" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Supplier Information -->
+                    <div class="form-section">
+                        <h3 class="section-title">Supplier Information</h3>
+                        <div class="form-grid two-col">
+                            <div class="form-group">
+                                <label>Supplier <span class="required">*</span></label>
+                                <select required id="supplierSelect">
+                                    <option value="" selected>-- Select Supplier --</option>
+                                    <option value="RASA SURVEYING INSTRUMENTS">RASA Surveying Instruments</option>
+                                    <option value="ABC Equipment Corp">ABC Equipment Corp.</option>
+                                    <option value="XYZ Office Supplies">XYZ Office Supplies</option>
+                                    <option value="DEF Technology Solutions">DEF Technology Solutions</option>
+                                    <option value="others">Others (Please Specify)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Supporting Documents <span class="required">*</span></label>
+                                <select required>
+                                    <option value="">-- Select Document --</option>
+                                    <option value="None">None</option>
+                                    <option value="Warranty Certificate">Warranty Certificate</option>
+                                    <option value="Surety Bond">Surety Bond</option>
+                                </select>
+                            </div>
+                            <div class="form-group full-width" id="otherSupplierGroup" style="display: none;">
+                                <label>Specify Supplier Name <span class="required">*</span></label>
+                                <input type="text" placeholder="Enter supplier name" id="otherSupplierInput">
+                            </div>
+                            <div class="form-group">
+                                <label>Billing Invoice Number <span class="required">*</span></label>
+                                <input type="text" placeholder="Enter billing invoice number" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Invoice Date <span class="required">*</span></label>
+                                <input type="date"required>
+                            </div>
+                            <div class="form-group">
+                                <label>Delivery Receipt Number<span class="required">*</span></label>
+                                <input type="text" placeholder="Enter delivery receipt number" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Delivery Date <span class="required">*</span></label>
+                                <input type="date" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Purchase Order Details -->
+                    <div class="form-section">
+                        <h3 class="section-title">Purchase Order Details</h3>
+                        <div class="form-grid two-col">
+                            <div class="form-group">
+                                <label>P.O. Number <span class="required">*</span></label>
+                                <input type="text" placeholder="Enter P.O. number" required>
+                            </div>
+                            <div class="form-group">
+                                <label>P.O. Date <span class="required">*</span></label>
+                                <input type="date" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Obligation Number <span class="required">*</span></label>
+                                <input type="text" placeholder="Enter obligation number" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Obligation Date <span class="required">*</span></label>
+                                <input type="date" required>
+                            </div>
+                            <div class="form-group full-width">
+                            <label>Requisitioning Offices/Departments <span class="required">*</span></label>
+
+                            <div class="office-dropdown" id="officeDropdown">
+                                <button
+                                type="button"
+                                class="office-dropdown-trigger"
+                                id="officeDropdownTrigger"
+                                aria-haspopup="listbox"
+                                aria-expanded="false"
+                                >
+                                <span class="office-dropdown-text" id="officeDropdownText">Select office</span>
+                                <span class="office-dropdown-caret">▾</span>
+                                </button>
+
+                                <div
+                                class="office-dropdown-panel"
+                                id="officeDropdownPanel"
+                                role="listbox"
+                                aria-multiselectable="true"
+                                >
+                                <div class="office-dropdown-search">
+                                    <input type="text" id="officeSearch" placeholder="Search office (e.g., CDD, PENRO)..." checked />
+                                </div>
+
+                                <div class="office-checkbox-container--dropdown" id="officeChecklist">
+                                    <div class="office-checkbox-group">
+                                    <input type="checkbox" id="office-AD" value="Administrative Division" onchange="updateOfficeSelection()">
+                                    <label for="office-AD"><strong>Administrative Division</strong></label>
+                                    </div>
+
+                                    <div class="office-checkbox-group office-sub-item">
+                                    <input type="checkbox" id="office-AD-CU" value="Cashiering Unit" onchange="updateOfficeSelection()">
+                                    <label for="office-AD-CU">Cashiering Unit</label>
+                                    </div>
+
+                                    <div class="office-checkbox-group office-sub-item">
+                                    <input type="checkbox" id="office-AD-GSS" value="General Services Section" onchange="updateOfficeSelection()">
+                                    <label for="office-AD-GSS">General Services Section</label>
+                                    </div>
+
+                                    <div class="office-checkbox-group office-sub-item">
+                                    <input type="checkbox" id="office-AD-HRD" value="HRD Section" onchange="updateOfficeSelection()">
+                                    <label for="office-AD-HRD">HRD Section</label>
+                                    </div>
+
+                                    <div class="office-checkbox-group office-sub-item">
+                                    <input type="checkbox" id="office-AD-PS" value="Personnel Section" onchange="updateOfficeSelection()">
+                                    <label for="office-AD-PS">Personnel Section</label>
+                                    </div>
+
+                                    <div class="office-checkbox-group office-sub-item">
+                                    <input type="checkbox" id="office-AD-PROC" value="Procurement Section" onchange="updateOfficeSelection()">
+                                    <label for="office-AD-PROC">Procurement Section</label>
+                                    </div>
+
+                                    <div class="office-checkbox-group office-sub-item">
+                                    <input type="checkbox" id="office-AD-RU" value="Records Unit" onchange="updateOfficeSelection()">
+                                    <label for="office-AD-RU">Records Unit</label>
+                                    </div>
+
+                                    <div class="office-checkbox-group">
+                                    <input type="checkbox" id="office-ARDMS" value="ARD for Management Services" onchange="updateOfficeSelection()">
+                                    <label for="office-ARDMS">ARD for Management Services</label>
+                                    </div>
+
+                                    <div class="office-checkbox-group">
+                                    <input type="checkbox" id="office-ARDTS" value="ARD for Technical Services" onchange="updateOfficeSelection()">
+                                    <label for="office-ARDTS">ARD for Technical Services</label>
+                                    </div>
+
+                                    <div class="office-checkbox-group">
+                                    <input type="checkbox" id="office-CDD" value="Conservation Development Division (CDD)" onchange="updateOfficeSelection()">
+                                    <label for="office-CDD">Conservation Development Division (CDD)</label>
+                                    </div>
+
+                                    <div class="office-checkbox-group">
+                                    <input type="checkbox" id="office-ED" value="Enforcement Division" onchange="updateOfficeSelection()">
+                                    <label for="office-ED">Enforcement Division</label>
+                                    </div>
+
+                                    <div class="office-checkbox-group">
+                                    <input type="checkbox" id="office-FD" value="Finance Division" onchange="updateOfficeSelection()">
+                                    <label for="office-FD">Finance Division</label>
+                                    </div>
+
+                                    <div class="office-checkbox-group">
+                                    <input type="checkbox" id="office-LD" value="Legal Division" onchange="updateOfficeSelection()">
+                                    <label for="office-LD">Legal Division</label>
+                                    </div>
+
+                                    <div class="office-checkbox-group">
+                                    <input type="checkbox" id="office-LPDD" value="Licenses, Patents & Deeds Division (LPDD)" onchange="updateOfficeSelection()">
+                                    <label for="office-LPDD">Licenses, Patents & Deeds Division (LPDD)</label>
+                                    </div>
+
+                                    <div class="office-checkbox-group">
+                                    <input type="checkbox" id="office-NGP" value="National Greening Program (NGP)" onchange="updateOfficeSelection()">
+                                    <label for="office-NGP">National Greening Program (NGP)</label>
+                                    </div>
+
+                                    <div class="office-checkbox-group">
+                                    <input type="checkbox" id="office-PMS" value="Planning and Management Section" onchange="updateOfficeSelection()">
+                                    <label for="office-PMS">Planning and Management Section</label>
+                                    </div>
+
+                                    <div class="office-checkbox-group">
+                                    <input type="checkbox" id="office-SMD" value="Surveys Mapping Division" onchange="updateOfficeSelection()">
+                                    <label for="office-SMD">Surveys Mapping Division</label>
+                                    </div>
+                                </div>
+
+                                <div class="office-dropdown-footer">
+                                    <button type="button" class="office-mini-btn" id="officeSelectAll">Select all</button>
+                                    <button type="button" class="office-mini-btn" id="officeClearAll">Clear</button>
+                                </div>
+                                </div>
+                            </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Office-Based Items Container -->
+                    <div id="officeItemsContainer" class="office-items-container">
+                        <!-- Items for each selected office will be dynamically generated here -->
+                    </div>
+
+                    <!-- Summary Table Section -->
+                    <div class="summary-section" id="summarySection">
+                        <h3>Summary of Items by Office</h3>
+                        <div id="summaryTableContainer">
+                            <!-- Summary table will be dynamically generated here -->
+                        </div>
+                    </div>
+
+                    <!-- Acceptance Section -->
+                    <div class="acceptance-section">
+                        <h3 class="section-title">Inspection & Acceptance</h3>
+                        
+                        <div class="checkbox-group">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="complete" name="status" value="complete" checked>
+                                <label for="complete">Complete - Inspected, verified and found in order as to quantity and specifications</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="partial" name="status" value="partial">
+                                <label for="partial">Partial (Please specify quantity below)</label>
+                            </div>
+                            <div class="form-group partial-input" id="partialInput" style="display: none;">
+                                <label>Specify Partial Quantity</label>
+                                <textarea placeholder="Enter partial quantity details"></textarea>
+                            </div>
+                        </div>
+
+                        <div class="signature-grid">
+                            <div class="signature-box">
+                                <h4>Property Inspector</h4>
+                                <div class="form-group">
+                                    <label>Name <span class="required">*</span></label>
+                                    <input type="text" placeholder="Enter inspector name" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Date Inspected <span class="required">*</span></label>
+                                    <input type="date" required>
+                                </div>
+                            </div>
+                            <div class="signature-box">
+                                <h4>Property Custodian</h4>
+                                <div class="form-group">
+                                    <label>Name <span class="required">*</span></label>
+                                    <input type="text" value="APRIL JOY A. CELESTIAL" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Date Received <span class="required">*</span></label>
+                                    <input type="date" required>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Form Actions -->
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" onclick="window.location.href='iar.html'">
+                            Cancel
+                        </button>
+                        <button type="submit" class="btn btn-primary">Submit IAR</button>
+                    </div>
+                </div>
+            </form>
+        </main>
+    </div>
+
+    <script>
+        // ========== UACS DATABASE ==========
+        const uacsDatabase = [
+            { code: "50201010-00", mainCat: "Traveling Expenses", subCat: "Travelling Expenses - Local" },
+            { code: "50201020-00", mainCat: "Traveling Expenses", subCat: "Travelling Expenses - Foreign" },
+            { code: "50202010-01", mainCat: "Training and Scholarship Expenses", subCat: "ICT Training Expenses" },
+            { code: "50202010-02", mainCat: "Training and Scholarship Expenses", subCat: "Training Expenses" },
+            { code: "50202020-00", mainCat: "Training and Scholarship Expenses", subCat: "Scholarship Grants/Expenses" },
+            { code: "50203010-01", mainCat: "Supplies and Materials Expenses", subCat: "ICT Office Supplies Expenses" },
+            { code: "50203010-02", mainCat: "Supplies and Materials Expenses", subCat: "Office Supplies Expenses" },
+            { code: "50203020-00", mainCat: "Supplies and Materials Expenses", subCat: "Accountable Forms Expenses" },
+            { code: "50203030-00", mainCat: "Supplies and Materials Expenses", subCat: "Non-accountable Forms Expenses" },
+            { code: "50203040-00", mainCat: "Supplies and Materials Expenses", subCat: "Animal/Zoological Supplies Expenses" },
+            { code: "50203070-00", mainCat: "Supplies and Materials Expenses", subCat: "Drugs and Medicine Expenses" },
+            { code: "50203080-00", mainCat: "Supplies and Materials Expenses", subCat: "Medical, Dental, and Laboratory Supplies Expenses" },
+            { code: "50203090-00", mainCat: "Supplies and Materials Expenses", subCat: "Fuel Oil and Lubricants Expenses" },
+            { code: "50203110-01", mainCat: "Supplies and Materials Expenses", subCat: "Textbooks and Instructional Materials Expenses" },
+            { code: "50203210-01", mainCat: "Semi-Expendable Machinery and Equipment Expenses", subCat: "Semi-Expendable Machinery" },
+            { code: "50203210-02", mainCat: "Semi-Expendable Machinery and Equipment Expenses", subCat: "Semi-Expendable Office Equipment" },
+            { code: "50203210-03", mainCat: "Semi-Expendable Machinery and Equipment Expenses", subCat: "Semi-Expendable Information and Communications Technology Equipment" },
+            { code: "50203210-04", mainCat: "Semi-Expendable Machinery and Equipment Expenses", subCat: "Semi-Expendable Agricultural and Forestry Equipment" },
+            { code: "50203210-05", mainCat: "Semi-Expendable Machinery and Equipment Expenses", subCat: "Semi-Expendable Marine and Fishery Equipment" },
+            { code: "50203210-07", mainCat: "Semi-Expendable Machinery and Equipment Expenses", subCat: "Semi-Expendable Communications Equipment" },
+            { code: "50203210-18", mainCat: "Semi-Expendable Machinery and Equipment Expenses", subCat: "Semi-Expendable Disaster Response and Rescue Equipment" },
+            { code: "50203210-10", mainCat: "Semi-Expendable Machinery and Equipment Expenses", subCat: "Semi-Expendable Medical Equipment" },
+            { code: "50203210-11", mainCat: "Semi-Expendable Machinery and Equipment Expenses", subCat: "Semi-Expendable Printing Equipment" },
+            { code: "50203210-12", mainCat: "Semi-Expendable Machinery and Equipment Expenses", subCat: "Semi-Expendable Sports Equipment" },
+            { code: "50203210-13", mainCat: "Semi-Expendable Machinery and Equipment Expenses", subCat: "Semi-Expendable Technical and Scientific Equipment" },
+            { code: "50203210-99", mainCat: "Semi-Expendable Machinery and Equipment Expenses", subCat: "Semi-Expendable Other Machinery and Equipment" },
+            { code: "50203220-01", mainCat: "Semi-Expendable Furniture, Fixture", subCat: "Semi-Expendable Furniture and Fixture" },
+            { code: "50203220-02", mainCat: "Semi-Expendable Furniture, Fixture", subCat: "Semi-Expendable Books" },
+            { code: "50204010-00", mainCat: "Utility Expenses", subCat: "Water Expenses" },
+            { code: "50204020-00", mainCat: "Utility Expenses", subCat: "Electricity Expenses" },
+            { code: "50204990-00", mainCat: "Utility Expenses", subCat: "Other Utility Expenses" },
+            { code: "50205010-00", mainCat: "Communication Expenses", subCat: "Postage and Courier Services" },
+            { code: "50205020-01", mainCat: "Communication Expenses", subCat: "Telephone Expenses - Mobile" },
+            { code: "50205020-02", mainCat: "Communication Expenses", subCat: "Telephone Expenses - Landline" },
+            { code: "50205030-00", mainCat: "Communication Expenses", subCat: "Internet Subscription Expenses" },
+            { code: "50205040-00", mainCat: "Communication Expenses", subCat: "Cable, Satellite, Telegraph, and Radio Expenses" },
+            { code: "50206010-00", mainCat: "Awards/Rewards and Prizes", subCat: "Awards/Rewards Expenses" },
+            { code: "50206010-01", mainCat: "Awards/Rewards and Prizes", subCat: "Awards/Rewards Expenses" },
+            { code: "50206010-02", mainCat: "Awards/Rewards and Prizes", subCat: "Rewards and Incentives" },
+            { code: "50206020-00", mainCat: "Awards/Rewards and Prizes", subCat: "Prizes" },
+            { code: "50207010-00", mainCat: "Survey, Research, Exploration and Development Expenses", subCat: "Survey Expenses" },
+            { code: "50207020-00", mainCat: "Survey, Research, Exploration and Development Expenses", subCat: "Research, Exploration & Development Expenses" },
+            { code: "50207020-01", mainCat: "Survey, Research, Exploration and Development Expenses", subCat: "ICT Research, Exploration & Development Expenses" },
+            { code: "50207020-02", mainCat: "Survey, Research, Exploration and Development Expenses", subCat: "Research, Exploration & Development Expenses" },
+            { code: "50208010-00", mainCat: "Survey, Research, Exploration and Development Expenses", subCat: "Demolition and Relocation Expenses" },
+            { code: "50208020-00", mainCat: "Survey, Research, Exploration and Development Expenses", subCat: "Desilting and Dredging Expenses" },
+            { code: "50210010-00", mainCat: "Confidential, Intelligence and Extraordinary Expenses", subCat: "Confidential Expenses" },
+            { code: "50210020-00", mainCat: "Confidential, Intelligence and Extraordinary Expenses", subCat: "Intelligence Expenses" },
+            { code: "50210030-00", mainCat: "Confidential, Intelligence and Extraordinary Expenses", subCat: "Extraordinary and Miscellaneous Expenses" },
+            { code: "50211010-00", mainCat: "Professional Services", subCat: "Legal Services" },
+            { code: "50211020-00", mainCat: "Professional Services", subCat: "Auditing Services" },
+            { code: "50211030-00", mainCat: "Professional Services", subCat: "Consultancy Services" },
+            { code: "50211030-01", mainCat: "Professional Services", subCat: "ICT Consultancy Services" },
+            { code: "50211030-02", mainCat: "Professional Services", subCat: "Consultancy Services" },
+            { code: "50211990-00", mainCat: "Professional Services", subCat: "Other Professional Services" },
+            { code: "50212010-00", mainCat: "General Services", subCat: "Environment/Sanitary Services" },
+            { code: "50212020-00", mainCat: "General Services", subCat: "Janitorial Services" },
+            { code: "50212030-00", mainCat: "General Services", subCat: "Security Services" },
+            { code: "50212990-00", mainCat: "General Services", subCat: "Other General Services" },
+            { code: "50212990-01", mainCat: "General Services", subCat: "Other General Services - ICT Services" },
+            { code: "50212990-99", mainCat: "General Services", subCat: "Other General Services" },
+            { code: "50213020-00", mainCat: "Repairs and Maintenance", subCat: "Repairs and Maintenance - Land Improvements" },
+            { code: "50213020-01", mainCat: "Repairs and Maintenance", subCat: "Repairs and Maintenance - Land Improvements - Aquaculture Structures" },
+            { code: "50213020-02", mainCat: "Repairs and Maintenance", subCat: "Repairs and Maintenance - Land Improvements - Reforestation Projects" },
+            { code: "50213020-99", mainCat: "Repairs and Maintenance", subCat: "Repairs and Maintenance - Land Improvements - Other Land Improvements" },
+            { code: "50213010-00", mainCat: "Repairs and Maintenance", subCat: "Repairs and Maintenance - Investment Property" },
+            { code: "50213030-00", mainCat: "Repairs and Maintenance", subCat: "Repairs and Maintenance - Infrastructure Assets" },
+            { code: "50213030-06", mainCat: "Repairs and Maintenance - Infrastructure Assets", subCat: "Infrastructure Assets - Communication Networks" },
+            { code: "50213030-09", mainCat: "Repairs and Maintenance", subCat: "Infrastructure Assets - Parks, Plazas and Monuments" },
+            { code: "50213030-99", mainCat: "Repairs and Maintenance", subCat: "Infrastructure Assets - Other Infrastructure Assets" },
+            { code: "50213040-00", mainCat: "Repairs and Maintenance", subCat: "Buildings and Other Structures" },
+            { code: "50213040-01", mainCat: "Repairs and Maintenance", subCat: "Buildings and Other Structures - Buildings" },
+            { code: "50213040-06", mainCat: "Repairs and Maintenance", subCat: "Buildings and Other Structures - Hostels and Dormitories" },
+            { code: "50213040-99", mainCat: "Repairs and Maintenance", subCat: "Buildings and Other Structures - Other Structures" },
+            { code: "50213050-00", mainCat: "Repairs and Maintenance", subCat: "Machinery and Equipment" },
+            { code: "50213050-01", mainCat: "Repairs and Maintenance", subCat: "Machinery and Equipment - Machinery" },
+            { code: "50213050-02", mainCat: "Repairs and Maintenance", subCat: "Machinery and Equipment - Office Equipment" },
+            { code: "50213050-03", mainCat: "Repairs and Maintenance", subCat: "Machinery and Equipment - Information and Communication Technology Equipment" },
+            { code: "50213050-04", mainCat: "Repairs and Maintenance", subCat: "Machinery and Equipment - Agricultural and Forestry Equipment" },
+            { code: "50213050-05", mainCat: "Repairs and Maintenance", subCat: "Machinery and Equipment - Marine and Fishery Equipment" },
+            { code: "50213050-07", mainCat: "Repairs and Maintenance", subCat: "Machinery and Equipment - Communication Equipment" },
+            { code: "50213050-09", mainCat: "Repairs and Maintenance", subCat: "Machinery and Equipment - Disaster Response and Rescue Equipment" },
+            { code: "50213050-11", mainCat: "Repairs and Maintenance", subCat: "Machinery and Equipment - Medical Equipment" },
+            { code: "50213050-12", mainCat: "Repairs and Maintenance", subCat: "Machinery and Equipment - Printing Equipment" },
+            { code: "50213050-13", mainCat: "Repairs and Maintenance", subCat: "Machinery and Equipment - Sports Equipment" },
+            { code: "50213050-14", mainCat: "Repairs and Maintenance", subCat: "Machinery and Equipment - Technical and Scientific Equipment" },
+            { code: "50213050-99", mainCat: "Repairs and Maintenance", subCat: "Machinery and Equipment - Other Machinery and Equipment" },
+            { code: "50213060-00", mainCat: "Repairs and Maintenance", subCat: "Transportation Equipment" },
+            { code: "50213060-01", mainCat: "Repairs and Maintenance", subCat: "Transportation Equipment - Motor Vehicles" },
+            { code: "50213060-03", mainCat: "Repairs and Maintenance", subCat: "Transportation Equipment - Aircraft & Aircraft Ground Equipment" },
+            { code: "50213060-04", mainCat: "Repairs and Maintenance", subCat: "Transportation Equipment - Watercrafts" },
+            { code: "50213060-99", mainCat: "Repairs and Maintenance", subCat: "Transportation Equipment - Other Transportation Equipment" },
+            { code: "50213070-00", mainCat: "Repairs and Maintenance", subCat: "Furniture and Fixtures" },
+            { code: "50213080-00", mainCat: "Repairs and Maintenance", subCat: "Leased Assets" },
+            { code: "50213080-01", mainCat: "Repairs and Maintenance", subCat: "Leased Assets - Buildings and Other Structures" },
+            { code: "50213080-02", mainCat: "Repairs and Maintenance", subCat: "Leased Assets - Machinery and Equipment" },
+            { code: "50213080-03", mainCat: "Repairs and Maintenance", subCat: "Leased Assets - Transportation Equipment" },
+            { code: "50213080-04", mainCat: "Repairs and Maintenance", subCat: "Leased Assets - ICT Machinery and Equipment" },
+            { code: "50213080-99", mainCat: "Repairs and Maintenance", subCat: "Leased Assets - Other Leased Assets" },
+            { code: "50213090-00", mainCat: "Repairs and Maintenance", subCat: "Leased Assets Improvements" },
+            { code: "50213210-00", mainCat: "Repairs and Maintenance", subCat: "Semi-Expendable Machinery and Equipment" },
+            { code: "50213210-01", mainCat: "Repairs and Maintenance", subCat: "Semi-Expendable Machinery and Equipment - Machinery" },
+            { code: "50213210-02", mainCat: "Repairs and Maintenance", subCat: "Semi-Expendable Machinery and Equipment - Office Equipment" },
+            { code: "50213210-03", mainCat: "Repairs and Maintenance", subCat: "Semi-Expendable Machinery and Equipment - Information and Communications Technology Equipment" },
+            { code: "50213210-04", mainCat: "Repairs and Maintenance", subCat: "Semi-Expendable Machinery and Equipment - Agricultural and Forestry Equipment" },
+            { code: "50213210-05", mainCat: "Repairs and Maintenance", subCat: "Semi-Expendable Machinery and Equipment - Marine and Fishery Equipment" },
+            { code: "50213210-07", mainCat: "Repairs and Maintenance", subCat: "Semi-Expendable Machinery and Equipment - Communications Equipment" },
+            { code: "50213210-08", mainCat: "Repairs and Maintenance", subCat: "Semi-Expendable Machinery and Equipment - Disaster Response and Rescue Equipment" },
+            { code: "50213210-10", mainCat: "Repairs and Maintenance", subCat: "Semi-Expendable Machinery and Equipment - Medical Equipment" },
+            { code: "50213210-11", mainCat: "Repairs and Maintenance", subCat: "Semi-Expendable Machinery and Equipment - Printing Equipment" },
+            { code: "50213210-12", mainCat: "Repairs and Maintenance", subCat: "Semi-Expendable Machinery and Equipment - Sports Equipment" },
+            { code: "50213210-13", mainCat: "Repairs and Maintenance", subCat: "Semi-Expendable Machinery and Equipment - Technical and Scientific Equipment" },
+            { code: "50213210-99", mainCat: "Repairs and Maintenance", subCat: "Semi-Expendable Machinery and Equipment - Other Machinery and Equipment" },
+            { code: "50213090-02", mainCat: "Repairs and Maintenance", subCat: "Leased Assets Improvements - Buildings" },
+            { code: "50213090-03", mainCat: "Repairs and Maintenance", subCat: "Leased Assets Improvements - Other Leased Assets Improvements" },
+            { code: "50213220-00", mainCat: "Repairs and Maintenance", subCat: "Semi-Expendable Furniture, Fixtures and Books" },
+            { code: "50213220-01", mainCat: "Repairs and Maintenance", subCat: "Semi-Expendable Furniture, Fixtures and Books - Furniture and Fixture" },
+            { code: "50213990-00", mainCat: "Repairs and Maintenance", subCat: "Other Property, Plant and Equipment" },
+            { code: "50213990-01", mainCat: "Repairs and Maintenance", subCat: "Other Property, Plant and Equipment - Work/Zoo Animals" },
+            { code: "50213990-99", mainCat: "Repairs and Maintenance", subCat: "Other Property, Plant and Equipment - Other Property, Plant and Equipment" },
+            { code: "50214000-00", mainCat: "Financial Assistance / Subsidy", subCat: "Financial Assistance / Subsidy" },
+            { code: "50214010-00", mainCat: "Financial Assistance / Subsidy", subCat: "Financial Assistance / Subsidy - Subsidy to NGAs" },
+            { code: "50214020-00", mainCat: "Financial Assistance / Subsidy", subCat: "Financial Assistance / Subsidy - Financial Assistance to NGAs" },
+            { code: "50214030-00", mainCat: "Financial Assistance / Subsidy", subCat: "Financial Assistance / Subsidy - Financial Assistance to Local Government Units" },
+            { code: "50214050-00", mainCat: "Financial Assistance / Subsidy", subCat: "Financial Assistance / Subsidy - Financial Assistance to NGOs / POs" },
+            { code: "50214990-00", mainCat: "Financial Assistance / Subsidy", subCat: "Financial Assistance / Subsidy - Subsidies - Others" },
+            { code: "50215000-00", mainCat: "Taxes, Insurance Premiums and Other Fees", subCat: "Taxes, Insurance Premiums and Other Fees" },
+            { code: "50215010-00", mainCat: "Taxes, Insurance Premiums and Other Fees", subCat: "Taxes, Insurance Premiums and Other Fees - Taxes, Insurance Premiums and Other Fees" },
+            { code: "50215010-01", mainCat: "Taxes, Insurance Premiums and Other Fees", subCat: "Taxes, Insurance Premiums and Other Fees - Taxes, Duties and Licenses" },
+            { code: "50215010-02", mainCat: "Taxes, Insurance Premiums and Other Fees", subCat: "Taxes, Insurance Premiums and Other Fees - Tax Refund" },
+            { code: "50215020-00", mainCat: "Taxes, Insurance Premiums and Other Fees", subCat: "Taxes, Insurance Premiums and Other Fees - Fidelity Bond Premiums" },
+            { code: "50215030-00", mainCat: "Taxes, Insurance Premiums and Other Fees", subCat: "Taxes, Insurance Premiums and Other Fees - Insurance Expenses" },
+            { code: "50216000-00", mainCat: "Labor and Wages", subCat: "Labor and Wages" },
+            { code: "50216010-00", mainCat: "Labor and Wages", subCat: "Labor and Wages - Labor and Wages" },
+            { code: "50299000-00", mainCat: "Other Maintenance and Operating Expenses", subCat: "Other Maintenance and Operating Expenses" },
+            { code: "50299010-00", mainCat: "Other Maintenance and Operating Expenses", subCat: "Other Maintenance and Operating Expenses - Advertising Expenses" },
+            { code: "50299020-00", mainCat: "Other Maintenance and Operating Expenses", subCat: "Other Maintenance and Operating Expenses - Printing and Publication Expenses" },
+            { code: "50299030-00", mainCat: "Other Maintenance and Operating Expenses", subCat: "Other Maintenance and Operating Expenses - Representation Expenses" },
+            { code: "50299040-00", mainCat: "Other Maintenance and Operating Expenses", subCat: "Other Maintenance and Operating Expenses - Transportation and Delivery Expenses" },
+            { code: "50299050-00", mainCat: "Rent / Lease Expenses", subCat: "Rent / Lease Expenses" },
+            { code: "50299050-01", mainCat: "Rent / Lease Expenses", subCat: "Rent / Lease Expenses - Rents - Building and Structures" },
+            { code: "50299050-02", mainCat: "Rent / Lease Expenses", subCat: "Rent / Lease Expenses - Rents - Land" },
+            { code: "50299050-03", mainCat: "Rent / Lease Expenses", subCat: "Rent / Lease Expenses - Rents - Motor Vehicles" },
+            { code: "50299050-04", mainCat: "Rent / Lease Expenses", subCat: "Rent / Lease Expenses - Rents - Equipment" },
+            { code: "50299050-05", mainCat: "Rent / Lease Expenses", subCat: "Rent / Lease Expenses - Rents - Living Quarters" },
+            { code: "50299050-06", mainCat: "Rent / Lease Expenses", subCat: "Rent / Lease Expenses - Operating Lease" },
+            { code: "50299050-08", mainCat: "Rent / Lease Expenses", subCat: "Rent / Lease Expenses - Rents - ICT Machinery and Equipment" },
+            { code: "50299060-00", mainCat: "Membership Dues and Contributions to Organizations", subCat: "Membership Dues and Contributions to Organizations" },
+            { code: "50299070-00", mainCat: "Membership Dues and Contributions to Organizations", subCat: "Subscription Expenses" },
+            { code: "50299070-01", mainCat: "Membership Dues and Contributions to Organizations", subCat: "Subscription Expenses - ICT Software Subscription" },
+            { code: "50299070-02", mainCat: "Membership Dues and Contributions to Organizations", subCat: "Subscription Expenses - Data Center Service" },
+            { code: "50299070-03", mainCat: "Membership Dues and Contributions to Organizations", subCat: "Subscription Expenses - Cloud Computing Service" },
+            { code: "50299070-04", mainCat: "Membership Dues and Contributions to Organizations", subCat: "Subscription Expenses - Library and Other Reading Materials" },
+            { code: "50299070-99", mainCat: "Membership Dues and Contributions to Organizations", subCat: "Subscription Expenses - Other Subscription Expenses" },
+            { code: "50299080-00", mainCat: "Membership Dues and Contributions to Organizations", subCat: "Donations" },
+            { code: "50299990-00", mainCat: "Other Maintenance and Operating Expenses", subCat: "Other Maintenance and Operating Expenses" },
+            { code: "50299990-01", mainCat: "Other Maintenance and Operating Expenses", subCat: "Other Maintenance and Operating Expenses - Website Maintenance" },
+            { code: "50299990-99", mainCat: "Other Maintenance and Operating Expenses", subCat: "Other Maintenance and Operating Expenses - Other Maintenance and Operating Expenses" },
+            { code: "50604020-00", mainCat: "Capital Outlay", subCat: "Land Improvements Outlay" },
+            { code: "50604020-01", mainCat: "Capital Outlay", subCat: "Land Improvements - Aquaculture Structures Outlay" },
+            { code: "50604020-02", mainCat: "Capital Outlay", subCat: "Land Improvements - Reforestation Projects Outlay" },
+            { code: "50604020-99", mainCat: "Capital Outlay", subCat: "Land Improvements - Other Land Improvements Outlay" },
+            { code: "50604030-00", mainCat: "Capital Outlay", subCat: "Infrastructure Outlay" },
+            { code: "50604030-05", mainCat: "Capital Outlay", subCat: "Infrastructure - Power Supply Systems Outlay" },
+            { code: "50604030-06", mainCat: "Capital Outlay", subCat: "Infrastructure - Communication Networks Outlay" },
+            { code: "50604030-09", mainCat: "Capital Outlay", subCat: "Infrastructure - Parks, Plazas and Monuments Outlay" },
+            { code: "50604030-99", mainCat: "Capital Outlay", subCat: "Infrastructure - Other Infrastructure Assets Outlay" },
+            { code: "50604040-00", mainCat: "Capital Outlay", subCat: "Buildings and Other Structures Outlay" },
+            { code: "50604040-01", mainCat: "Capital Outlay", subCat: "Buildings and Other Structures - Buildings Outlay" },
+            { code: "50604040-06", mainCat: "Capital Outlay", subCat: "Buildings and Other Structures - Hostels and Dormitories Outlay" },
+            { code: "50604040-07", mainCat: "Capital Outlay", subCat: "Buildings and Other Structures - Ground Water Monitoring Stations Outlay" },
+            { code: "50604040-99", mainCat: "Capital Outlay", subCat: "Buildings and Other Structures - Other Structures Outlay" },
+            { code: "50604050-00", mainCat: "Capital Outlay", subCat: "Machinery and Equipment Outlay" },
+            { code: "50604050-01", mainCat: "Capital Outlay", subCat: "Machinery and Equipment - Machinery Outlay" },
+            { code: "50604050-02", mainCat: "Capital Outlay", subCat: "Machinery and Equipment - Office Equipment Outlay" },
+            { code: "50604050-03", mainCat: "Capital Outlay", subCat: "Machinery and Equipment - Information and Communication Technology Equipment Outlay" },
+            { code: "50604050-04", mainCat: "Capital Outlay", subCat: "Machinery and Equipment - Agricultural and Forestry Equipment Outlay" },
+            { code: "50604050-05", mainCat: "Capital Outlay", subCat: "Machinery and Equipment - Marine and Fishery Equipment Outlay" },
+            { code: "50604050-07", mainCat: "Capital Outlay", subCat: "Machinery and Equipment - Communication Equipment Outlay" },
+            { code: "50604050-09", mainCat: "Capital Outlay", subCat: "Machinery and Equipment - Disaster Response and Rescue Equipment Outlay" },
+            { code: "50604050-11", mainCat: "Capital Outlay", subCat: "Machinery and Equipment - Medical Equipment Outlay" },
+            { code: "50604050-12", mainCat: "Capital Outlay", subCat: "Machinery and Equipment - Printing Equipment Outlay" },
+            { code: "50604050-13", mainCat: "Capital Outlay", subCat: "Machinery and Equipment - Sports Equipment Outlay" },
+            { code: "50604050-14", mainCat: "Capital Outlay", subCat: "Machinery and Equipment - Technical and Scientific Equipment Outlay" },
+            { code: "50604050-15", mainCat: "Capital Outlay", subCat: "Machinery and Equipment - ICT Software Outlay" },
+            { code: "50604050-99", mainCat: "Capital Outlay", subCat: "Machinery and Equipment - Other Machinery and Equipment Outlay" },
+            { code: "50604060-00", mainCat: "Capital Outlay", subCat: "Transportation Equipment Outlay" },
+            { code: "50604060-01", mainCat: "Capital Outlay", subCat: "Transportation Equipment - Motor Vehicles Outlay" },
+            { code: "50604060-04", mainCat: "Capital Outlay", subCat: "Transportation Equipment - Watercrafts Outlay" },
+            { code: "50604060-99", mainCat: "Capital Outlay", subCat: "Transportation Equipment - Other Transportation Equipment Outlay" },
+            { code: "50604070-00", mainCat: "Capital Outlay", subCat: "Furniture, Fixtures and Books Outlay" },
+            { code: "50604070-01", mainCat: "Capital Outlay", subCat: "Furniture, Fixtures and Books - Furniture and Fixtures Outlay" },
+
+
+]
+
+        function findByCode(code) {
+            return uacsDatabase.find(item => item.code === code);
+        }
+
+        function searchUACS(term, type = 'both') {
+            const lower = term.toLowerCase();
+            return uacsDatabase.filter(item => {
+                if (type === 'code') {
+                    return item.code.includes(term);
+                } else if (type === 'category') {
+                    return item.mainCat.toLowerCase().includes(lower) || 
+                           item.subCat.toLowerCase().includes(lower);
+                } else {
+                    return item.code.includes(term) ||
+                           item.mainCat.toLowerCase().includes(lower) || 
+                           item.subCat.toLowerCase().includes(lower);
+                }
+            });
+        }
+
+        // ========== SEARCHABLE DROPDOWN COMPONENT ==========
+        function createSearchableDropdown(container, type, onSelect) {
+            const isCodeType = type === 'code';
+            const placeholder = isCodeType ? 'Select UACS code' : 'Select category';
+            
+            container.innerHTML = `
+                <div class="uacs-dropdown">
+                    <button type="button" class="uacs-dropdown-trigger">
+                        <span class="uacs-dropdown-text">${placeholder}</span>
+                        <span class="uacs-dropdown-caret">▾</span>
+                    </button>
+                    <div class="uacs-dropdown-panel">
+                        <div class="uacs-dropdown-search">
+                            <input type="text" placeholder="Search..." autocomplete="off">
+                        </div>
+                        <div class="uacs-dropdown-list"></div>
+                    </div>
+                </div>
+            `;
+
+            const dropdown = container.querySelector('.uacs-dropdown');
+            const trigger = container.querySelector('.uacs-dropdown-trigger');
+            const triggerText = container.querySelector('.uacs-dropdown-text');
+            const panel = container.querySelector('.uacs-dropdown-panel');
+            const searchInput = panel.querySelector('input');
+            const list = container.querySelector('.uacs-dropdown-list');
+            let selectedValue = null;
+
+            function renderResults(results) {
+                if (results.length === 0) {
+                    list.innerHTML = '<div class="uacs-dropdown-empty">No results found</div>';
+                    return;
+                }
+
+                if (isCodeType) {
+                    // Render flat list for codes
+                    list.innerHTML = results.map(item => `
+                        <div class="uacs-dropdown-item" data-code="${item.code}">
+                            <div class="uacs-dropdown-item-main">${item.code}</div>
+                            <div class="uacs-dropdown-item-sub">${item.mainCat} > ${item.subCat}</div>
+                        </div>
+                    `).join('');
+                } else {
+                    // Render grouped by main category
+                    const grouped = {};
+                    results.forEach(item => {
+                        if (!grouped[item.mainCat]) grouped[item.mainCat] = [];
+                        grouped[item.mainCat].push(item);
+                    });
+
+                    list.innerHTML = Object.entries(grouped).map(([mainCat, items]) => `
+                        <div class="category-group">
+                            <div class="category-main">${mainCat}</div>
+                            ${items.map(item => `
+                                <div class="category-sub" data-code="${item.code}">
+                                    <span class="category-sub-name">${item.subCat}</span>
+                                    <span class="category-sub-code">${item.code}</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                    `).join('');
+                }
+
+                // Add click handlers
+                list.querySelectorAll('[data-code]').forEach(el => {
+                    el.addEventListener('click', () => {
+                        const code = el.getAttribute('data-code');
+                        const item = findByCode(code);
+                        selectItem(item);
+                    });
+                });
+            }
+
+            function selectItem(item) {
+                selectedValue = item;
+                if (isCodeType) {
+                    triggerText.textContent = item.code;
+                } else {
+                    triggerText.textContent = `${item.mainCat} > ${item.subCat}`;
+                }
+                triggerText.classList.add('has-value');
+                dropdown.classList.remove('open');
+                searchInput.value = '';
+                if (onSelect) onSelect(item);
+            }
+
+            // Trigger click
+            trigger.addEventListener('click', (e) => {
+                e.preventDefault();
+                dropdown.classList.toggle('open');
+                if (dropdown.classList.contains('open')) {
+                    searchInput.value = '';
+                    renderResults(uacsDatabase);
+                    setTimeout(() => searchInput.focus(), 100);
+                }
+            });
+
+            // Search input
+            searchInput.addEventListener('input', (e) => {
+                const searchTerm = e.target.value.trim();
+                const results = searchTerm ? searchUACS(searchTerm, type) : uacsDatabase;
+                renderResults(results);
+            });
+
+            // Close on outside click
+            document.addEventListener('click', (e) => {
+                if (!dropdown.contains(e.target)) {
+                    dropdown.classList.remove('open');
+                }
+            });
+
+            // Prevent panel clicks from closing
+            panel.addEventListener('click', (e) => {
+                e.stopPropagation();
+            });
+
+            return {
+                setValue: (item) => {
+                    if (item) selectItem(item);
+                },
+                getValue: () => selectedValue,
+                clear: () => {
+                    triggerText.textContent = placeholder;
+                    triggerText.classList.remove('has-value');
+                    selectedValue = null;
+                }
+            };
+        }
+
+        // Office management and item tracking
+        let selectedOffices = new Set();
+        let itemCounters = {};
+
+         // Product descriptions database
+        const productDescriptions = {
+            "Bond Paper": [
+                "Letter Size (8.5 x 11 inches) - 70gsm - Brand: Paperone",
+                "Letter Size (8.5 x 11 inches) - 80gsm - Brand: Paperone",
+                "Legal Size (8.5 x 14 inches) - 70gsm - Brand: Paperone",
+                "Legal Size (8.5 x 14 inches) - 80gsm - Brand: Paperone",
+                "A4 Size (210 x 297mm) - 70gsm - Brand: Paperone",
+                "A4 Size (210 x 297mm) - 80gsm - Brand: Paperone",
+                "Letter Size (8.5 x 11 inches) - 70gsm - Brand: Copy Mate",
+                "Legal Size (8.5 x 14 inches) - 70gsm - Brand: Copy Mate",
+                "Custom Description"
+            ],
+            "Ballpen": [
+                "Blue Ink - 0.5mm - Brand: Pilot G-Tec-C4",
+                "Blue Ink - 0.7mm - Brand: Pilot G-Tec-C4",
+                "Black Ink - 0.5mm - Brand: Pilot G-Tec-C4",
+                "Black Ink - 0.7mm - Brand: Pilot G-Tec-C4",
+                "Blue Ink - 1.0mm - Brand: HBW",
+                "Black Ink - 1.0mm - Brand: HBW",
+                "Red Ink - 0.7mm - Brand: Pilot",
+                "Custom Description"
+            ],
+            "Folder": [
+                "Long Folder - Plastic - Color: Green",
+                "Long Folder - Plastic - Color: Blue",
+                "Long Folder - Plastic - Color: Yellow",
+                "Short Folder - Plastic - Color: Clear",
+                "Expanding Folder - 13 Pockets - Legal Size",
+                "Manila Folder - Letter Size - Tag Board",
+                "Pressboard Folder - Legal Size",
+                "Custom Description"
+            ],
+            "Envelope": [
+                "Brown Envelope - 9 x 12 inches - Kraft Paper",
+                "Brown Envelope - 10 x 13 inches - Kraft Paper",
+                "Brown Envelope - 10 x 15 inches - Kraft Paper",
+                "White Envelope - Long Size (4 x 9.5 inches)",
+                "White Envelope - Short Size (3.5 x 6.5 inches)",
+                "Documentary Stamp - Legal Size",
+                "Custom Description"
+            ],
+            "Notebook": [
+                "Spiral Notebook - 80 Sheets - Letter Size - Ruled",
+                "Spiral Notebook - 100 Sheets - Letter Size - Ruled",
+                "Composition Notebook - 80 Sheets - Letter Size",
+                "Spiral Notebook - 50 Sheets - A4 Size - Grid",
+                "Hardbound Notebook - 192 Pages - A5 Size",
+                "Memo Pad - 50 Sheets - 4 x 6 inches",
+                "Custom Description"
+            ],
+            "Laptop": [
+                "15.6\" Display - Intel Core i5 12th Gen - 8GB RAM - 512GB SSD - Windows 11 - Brand: Dell Inspiron",
+                "14\" Display - Intel Core i7 12th Gen - 16GB RAM - 512GB SSD - Windows 11 - Brand: HP ProBook",
+                "15.6\" Display - AMD Ryzen 5 - 8GB RAM - 256GB SSD - Windows 11 - Brand: Lenovo IdeaPad",
+                "13.3\" Display - Intel Core i5 - 8GB RAM - 256GB SSD - Windows 11 - Brand: Asus VivoBook",
+                "15.6\" Display - Intel Core i7 - 16GB RAM - 1TB SSD - Windows 11 Pro - Brand: Dell Latitude",
+                "14\" Display - Intel Core i3 - 4GB RAM - 128GB SSD - Windows 11 - Brand: Acer Aspire",
+                "Custom Description"
+            ],
+            "Desktop Computer": [
+                "Intel Core i5 - 8GB RAM - 512GB SSD - 21.5\" Monitor - Windows 11 - Brand: HP",
+                "Intel Core i7 - 16GB RAM - 1TB SSD - 24\" Monitor - Windows 11 Pro - Brand: Dell",
+                "AMD Ryzen 5 - 8GB RAM - 256GB SSD - 19\" Monitor - Windows 11 - Brand: Lenovo",
+                "Intel Core i3 - 4GB RAM - 500GB HDD - 18.5\" Monitor - Windows 11 - Brand: Acer",
+                "Custom Description"
+            ],
+            "Printer": [
+                "Inkjet Printer - Color - A4 Size - USB - Brand: Epson L3210",
+                "Inkjet Printer - Color - A4 Size - WiFi - Brand: Epson L3250",
+                "Laser Printer - Monochrome - A4 Size - USB - Brand: HP LaserJet Pro M15w",
+                "Inkjet Printer - Color - A4/Legal - WiFi - Brand: Canon PIXMA G3020",
+                "Multifunction Printer - Print/Scan/Copy - A4 - Brand: Brother DCP-T520W",
+                "Custom Description"
+            ],
+            "Scanner": [
+                "Flatbed Scanner - A4 Size - 1200 DPI - USB - Brand: Canon CanoScan LiDE 300",
+                "Document Scanner - ADF - A4 Size - 600 DPI - Brand: Epson WorkForce ES-60W",
+                "Flatbed Scanner - Legal Size - 2400 DPI - USB - Brand: HP ScanJet Pro 2500 f1",
+                "Custom Description"
+            ],
+            "Office Chair": [
+                "Executive Chair - High Back - Leather - Adjustable Height - Black",
+                "Office Chair - Mid Back - Mesh - Adjustable Arms - Gray",
+                "Task Chair - Low Back - Fabric - Fixed Arms - Blue",
+                "Ergonomic Chair - High Back - Mesh - Lumbar Support - Black",
+                "Visitor Chair - Mid Back - Leather - Fixed Height - Brown",
+                "Custom Description"
+            ],
+            "Office Desk": [
+                "Office Desk - 120cm x 60cm x 75cm - Wood - Color: Oak",
+                "Office Desk - 140cm x 70cm x 75cm - Metal/Wood - Color: Walnut",
+                "Executive Desk - 160cm x 80cm x 75cm - Wood - Color: Mahogany",
+                "Computer Desk - 100cm x 50cm x 75cm - Metal - Color: Black",
+                "L-Shaped Desk - 150cm x 150cm x 75cm - Wood - Color: White",
+                "Custom Description"
+            ],
+            "Filing Cabinet": [
+                "4-Drawer Filing Cabinet - Legal Size - Steel - Color: Gray",
+                "2-Drawer Filing Cabinet - Letter Size - Steel - Color: Black",
+                "3-Drawer Filing Cabinet - Legal Size - Steel - Color: Beige",
+                "Mobile Pedestal - 3 Drawers - Letter Size - Metal - Color: White",
+                "Custom Description"
+            ],
+            "Medium Multi-Rotor Drone": [
+                "DJI Mavic 3 Enterprise - 4/3 CMOS - 20MP Camera - 56x Hybrid Zoom",
+                "DJI Matrice 30T - Dual Camera System - Thermal Imaging - RTK Module",
+                "Autel EVO II Pro - 6K Camera - 40 Minutes Flight Time",
+                "Custom Description"
+            ],
+            "Drone Base Station": [
+                "DJI Dock 2 - Automated Charging - Weather Resistant - Remote Operations",
+                "Autonomous Dock - Solar Powered - Real-time Data Transmission",
+                "Custom Description"
+            ]
+        };
+
+        const officeNames = {
+            'RED': 'Regional Executive Director',
+            'ARD': 'Assistant Regional Director',
+            'CDD': 'Conservation and Development Division',
+            'FMD': 'Forest Management Division',
+            'LMD': 'Land Management Division',
+            'LD': 'Legal Division',
+            'Finance': 'Finance Management Division',
+            'HRMO': 'Human Resource Management Office',
+            'Administrative': 'Administrative Division',
+            'Technical': 'Technical Services Division',
+            'Planning': 'Planning and Management Division',
+            'EMB': 'Environmental Management Bureau',
+            'MGB': 'Mines and Geosciences Bureau',
+            'PENRO': 'Iloilo',
+            'PENRO': 'Aklan',
+            'PENRO': 'Antique',
+            'PENRO': 'Capiz',
+            'PENRO': 'Guimaras',
+            'PENRO': 'Negros Occidental',
+            'CENRO': 'Community Environment and Natural Resources Office',
+            'Administrative Division': 'Administrative Division',
+            'Cashiering Unit': 'Cashiering Unit',
+            'General Services Section': 'General Services Section',
+            'HRD Section': 'HRD Section',
+            'Personnel Section': 'Personnel Section',
+            'Procurement Section': 'Procurement Section',
+            'Records Unit': 'Records Unit',
+            'ARD for Management Services': 'ARD for Management Services',
+            'ARD for Technical Services': 'ARD for Technical Services',
+            'Conservation Development Division (CDD)': 'Conservation Development Division (CDD)',
+            'Enforcement Division': 'Enforcement Division',
+            'Finance Division': 'Finance Division',
+            'Legal Division': 'Legal Division',
+            'Licenses, Patents & Deeds Division (LPDD)': 'Licenses, Patents & Deeds Division (LPDD)',
+            'National Greening Program (NGP)': 'National Greening Program (NGP)',
+            'Planning and Management Section': 'Planning and Management Section',
+            'Surveys Mapping Division': 'Surveys Mapping Division'
+        };
+
+        function classifyItem(unitCost) {
+            if (unitCost >= 0 && unitCost <= 999.99) {
+                return { type: 'Stock', name: 'Stock Number', class: 'classification-stock', isSinglePerQuantity: true };
+            } else if (unitCost >= 1000 && unitCost <= 49999.99) {
+                return { type: 'ICS', name: 'ICS Number', class: 'classification-ics', isSinglePerQuantity: false };
+            } else if (unitCost >= 50000) {
+                return { type: 'Property', name: 'Property Number', class: 'classification-property', isSinglePerQuantity: false };
+            }
+            return null;
+        }
+
+                // --- Office Dropdown UI (does not change your existing office logic) ---
+        (function setupOfficeDropdownUI() {
+            const dropdown = document.getElementById('officeDropdown');
+            const trigger = document.getElementById('officeDropdownTrigger');
+            const panel = document.getElementById('officeDropdownPanel');
+            const text = document.getElementById('officeDropdownText');
+            const search = document.getElementById('officeSearch');
+            const selectAllBtn = document.getElementById('officeSelectAll');
+            const clearAllBtn = document.getElementById('officeClearAll');
+
+            if (!dropdown || !trigger || !panel || !text) return;
+
+            function getSelectedOfficeLabels() {
+                const checked = panel.querySelectorAll('.office-checkbox-group input[type="checkbox"]:checked');
+                const labels = Array.from(checked).map(cb => {
+                    const lbl = panel.querySelector(`label[for="${cb.id}"]`);
+                    return lbl ? lbl.textContent.trim() : cb.value;
+                });
+                return labels;
+            }
+
+            function refreshTriggerText() {
+                const labels = getSelectedOfficeLabels();
+                if (labels.length === 0) {
+                    text.textContent = 'Select offices';
+                    return;
+                }
+                if (labels.length <= 2) {
+                    text.textContent = labels.join(', ');
+                    return;
+                }
+                text.textContent = `${labels[0]}, ${labels[1]} +${labels.length - 2} more`;
+            }
+
+            function openDropdown() {
+                dropdown.classList.add('open');
+                trigger.setAttribute('aria-expanded', 'true');
+                // focus search for fast selection
+                setTimeout(() => search?.focus(), 0);
+            }
+
+            function closeDropdown() {
+                dropdown.classList.remove('open');
+                trigger.setAttribute('aria-expanded', 'false');
+            }
+
+            trigger.addEventListener('click', () => {
+                dropdown.classList.contains('open') ? closeDropdown() : openDropdown();
+            });
+
+            // Close on outside click
+            document.addEventListener('click', (e) => {
+                if (!dropdown.contains(e.target)) closeDropdown();
+            });
+
+            // Esc closes
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') closeDropdown();
+            });
+
+            // Search filter (matches label text)
+            search?.addEventListener('input', () => {
+                const q = search.value.trim().toLowerCase();
+                const groups = panel.querySelectorAll('.office-checkbox-group');
+                groups.forEach(group => {
+                    const label = group.querySelector('label')?.textContent.toLowerCase() || '';
+                    group.style.display = label.includes(q) ? '' : 'none';
+                });
+            });
+
+            selectAllBtn?.addEventListener('click', () => {
+                const boxes = panel.querySelectorAll('.office-checkbox-group input[type="checkbox"]');
+                boxes.forEach(cb => cb.checked = true);
+                updateOfficeSelection();     // keep your original logic
+                refreshTriggerText();
+            });
+
+            clearAllBtn?.addEventListener('click', () => {
+                const boxes = panel.querySelectorAll('.office-checkbox-group input[type="checkbox"]');
+                boxes.forEach(cb => cb.checked = false);
+                updateOfficeSelection();     // keep your original logic
+                refreshTriggerText();
+            });
+
+            // Whenever a checkbox changes, refresh trigger text too
+            panel.addEventListener('change', (e) => {
+                if (e.target.matches('input[type="checkbox"]')) {
+                    refreshTriggerText();
+                }
+            });
+
+            // Initialize (important because you have CDD checked by default)
+            refreshTriggerText();
+        })();
+
+
+        function updateOfficeSelection() {
+            selectedOffices.clear();
+            
+            const officeCheckboxes = document.querySelectorAll('.office-checkbox-group input[type="checkbox"]');
+            officeCheckboxes.forEach(checkbox => {
+                if (checkbox.checked) {
+                    selectedOffices.add(checkbox.value);
+                }
+            });
+
+            const container = document.getElementById('officeItemsContainer');
+            if (selectedOffices.size > 0) {
+                container.classList.add('show');
+                generateOfficeItems();
+            } else {
+                container.classList.remove('show');
+                container.innerHTML = '';
+            }
+
+            updateSummaryTable();
+        }
+
+        function generateOfficeItems() {
+            const container = document.getElementById('officeItemsContainer');
+            container.innerHTML = '';
+
+            selectedOffices.forEach(officeCode => {
+                if (!itemCounters[officeCode]) {
+                    itemCounters[officeCode] = 1;
+                }
+
+                const officeSection = document.createElement('div');
+                officeSection.className = 'office-section';
+                officeSection.id = `office-${officeCode.replace(/\s+/g, '-')}`;
+
+                officeSection.innerHTML = `
+                    <div class="office-section-header">
+                        ${officeNames[officeCode] || officeCode}
+                    </div>
+
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                        <h4 style="font-weight: 500; color: var(--text);">Items for ${officeCode}</h4>
+                        <button type="button" class="add-item-btn" onclick="addItemToOffice('${officeCode}')">
+                            <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+                            </svg>
+                            Add Item
+                        </button>
+                    </div>
+
+                    <div class="items-list" id="items-${officeCode.replace(/\s+/g, '-')}">
+                    </div>
+                `;
+
+                container.appendChild(officeSection);
+            });
+        }
+
+        function addItemToOffice(officeCode) {
+            const itemsListId = `items-${officeCode.replace(/\s+/g, '-')}`;
+            const itemsList = document.getElementById(itemsListId);
+            const itemNumber = itemCounters[officeCode]++;
+
+            const itemCard = document.createElement('div');
+            itemCard.className = 'item-card';
+            itemCard.setAttribute('data-office', officeCode);
+            itemCard.innerHTML = `
+                <div class="item-header">
+                    <span class="item-number">ITEM #${itemNumber}</span>
+                    <button type="button" class="remove-item-btn" onclick="removeItem(this)">Remove</button>
+                </div>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Category <span class="required">*</span></label>
+                        <div class="category-dropdown-container"></div>
+                    </div>
+                    <div class="form-group">
+                        <label>UACS Code <span class="required">*</span></label>
+                        <div class="code-dropdown-container"></div>
+                    </div>
+                    <div class="form-group">
+                        <label>Item <span class="required">*</span></label>
+                        <select required class="product-select" onchange="updateDescriptionOptions(this); updateSummaryTable();">
+                        <option value="">-- Select Item --</option>
+                        <option value="Bond Paper">Bond Paper</option>
+                        <option value="Ballpen">Ballpen</option>
+                        <option value="Folder">Folder</option>
+                        <option value="Envelope">Envelope</option>
+                        <option value="Notebook">Notebook</option>
+                        <option value="Laptop">Laptop</option>
+                        <option value="Desktop Computer">Desktop Computer</option>
+                        <option value="Printer">Printer</option>
+                        <option value="Scanner">Scanner</option>
+                        <option value="Office Chair">Office Chair</option>
+                        <option value="Office Desk">Office Desk</option>
+                        <option value="Filing Cabinet">Filing Cabinet</option>
+                        <option value="Medium Multi-Rotor Drone">Medium Multi-Rotor Drone</option>
+                        <option value="Drone Base Station">Drone Base Station</option>
+                        <option value="others">Others (Please Specify)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Description<span class="required">*</span></label>
+                        <select class="description-select" required onchange="updateSummaryTable();">
+                        <option value="">-- Select Description --</option>
+                        </select>
+                        <p class="custom-description-note">Select "Custom Description" to enter your own specifications</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Unit Cost <span class="required">*</span></label>
+                        <input type="number" class="unit-cost" placeholder="Enter unit cost in ₱" step="0.01" min="0" required onchange="updateClassification(this)">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Quantity <span class="required">*</span></label>
+                        <input type="number" class="quantity" value="1" min="1" required onchange="updateClassification(this); updateSummaryTable();">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Unit</label>
+                        <select>
+                            <option value="">-- Select Unit --</option>
+                            <option value="unit">Unit</option>
+                            <option value="piece">Piece</option>
+                            <option value="set">Set</option>
+                            <option value="ream">Ream</option>
+                            <option value="box">Box</option>
+                            <option value="kg">Kilogram (kg)</option>
+                            <option value="liter">Liter</option>
+                            <option value="job">Job</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Total Price</label>
+                        <input type="text" class="total-price" readonly placeholder="Auto-calculated">
+                    </div>
+
+                    <div class="classification-display"></div>
+                </div>
+
+                <div class="unit-tracking-section">
+                    <div class="unit-tracking-title">Unit Tracking Numbers</div>
+                    <div class="units-container"></div>
+                </div>
+            `;
+
+            itemsList.appendChild(itemCard);
+
+            // Create linked selectors
+            const categoryContainer = itemCard.querySelector('.category-dropdown-container');
+            const codeContainer = itemCard.querySelector('.code-dropdown-container');
+
+            const categoryDropdown = createSearchableDropdown(
+                categoryContainer,
+                'category',
+                (item) => {
+                    // Auto-fill code when category selected
+                    codeDropdown.setValue(item);
+                }
+            );
+
+            const codeDropdown = createSearchableDropdown(
+                codeContainer,
+                'code',
+                (item) => {
+                    // Auto-fill category when code selected
+                    categoryDropdown.setValue(item);
+                }
+            );
+
+            updateSummaryTable();
+        }
+
+        function updateDescriptionOptions(productSelect) {
+            const itemCard = productSelect.closest('.item-card');
+            const descriptionSelect = itemCard.querySelector('.description-select');
+            const selectedProduct = productSelect.value;
+
+            descriptionSelect.innerHTML = '<option value="">-- Select Description --</option>';
+
+            if (selectedProduct && productDescriptions[selectedProduct]) {
+                productDescriptions[selectedProduct].forEach(desc => {
+                    const option = document.createElement('option');
+                    option.value = desc;
+                    option.textContent = desc;
+                    descriptionSelect.appendChild(option);
+                });
+            }
+        }
+
+        function updateClassification(element) {
+            const itemCard = element.closest('.item-card');
+            const unitCostInput = itemCard.querySelector('.unit-cost');
+            const quantityInput = itemCard.querySelector('.quantity');
+            const totalPriceInput = itemCard.querySelector('.total-price');
+            const classificationDisplay = itemCard.querySelector('.classification-display');
+            const unitTrackingSection = itemCard.querySelector('.unit-tracking-section');
+            const unitsContainer = itemCard.querySelector('.units-container');
+
+            const unitCost = parseFloat(unitCostInput.value) || 0;
+            const quantity = parseInt(quantityInput.value) || 1;
+            const totalPrice = unitCost * quantity;
+
+            totalPriceInput.value = totalPrice.toLocaleString('en-PH', { style: 'currency', currency: 'PHP' });
+            const classification = classifyItem(unitCost);
+
+            if (classification) {
+                classificationDisplay.innerHTML = `<span class="classification-badge ${classification.class}">${classification.name}</span>`;
+                
+                unitsContainer.innerHTML = '';
+                
+                // Stock Number: only 1 regardless of quantity
+                if (classification.isSinglePerQuantity) {
+                    const unitInput = document.createElement('div');
+                    unitInput.className = 'unit-input-group';
+                    unitInput.style.display = 'grid';
+                    unitInput.style.gridTemplateColumns = '1fr 1fr';
+                    unitInput.style.gap = '0.75rem';
+                    unitInput.innerHTML = `
+                        <div>
+                            <label>${classification.name} <span class="required">*</span></label>
+                            <input type="text" placeholder="Enter ${classification.name.toLowerCase()}" required>
+                        </div>
+                        <div>
+                            <label>Serial Number <span class="required">*</span></label>
+                            <input type="text" placeholder="Enter serial number" required>
+                        </div>
+                    `;
+                    unitsContainer.appendChild(unitInput);
+                } else {
+                    // ICS or Property: one per quantity
+                    for (let i = 1; i <= quantity; i++) {
+                        const unitInput = document.createElement('div');
+                        unitInput.className = 'unit-input-group';
+                        unitInput.style.display = 'grid';
+                        unitInput.style.gridTemplateColumns = '1fr 1fr';
+                        unitInput.style.gap = '0.75rem';
+                        unitInput.innerHTML = `
+                            <div>
+                                <label>${classification.name} #${i} <span class="required">*</span></label>
+                                <input type="text" placeholder="Enter ${classification.name.toLowerCase()}" required>
+                            </div>
+                            <div>
+                                <label>Serial Number #${i} <span class="required">*</span></label>
+                                <input type="text" placeholder="Enter serial number" required>
+                            </div>
+                        `;
+                        unitsContainer.appendChild(unitInput);
+                    }
+                }
+
+                unitTrackingSection.classList.add('show');
+            } else {
+                classificationDisplay.innerHTML = '';
+                unitTrackingSection.classList.remove('show');
+            }
+        }
+
+        function removeItem(button) {
+            button.closest('.item-card').remove();
+            updateSummaryTable();
+        }
+
+        // ========== SUMMARY TABLE FUNCTION ==========
+        function updateSummaryTable() {
+            const summarySection = document.getElementById('summarySection');
+            const summaryTableContainer = document.getElementById('summaryTableContainer');
+
+            // Collect all item cards
+            const itemCards = document.querySelectorAll('.item-card');
+            
+            if (itemCards.length === 0) {
+                summarySection.classList.remove('show');
+                return;
+            }
+
+            // Group items by office
+            const officeData = {};
+            let totalQuantity = 0;
+
+            itemCards.forEach(card => {
+                const office = card.getAttribute('data-office');
+                const itemSelect = card.querySelector('.product-select');
+                const descriptionSelect = card.querySelector('.description-select');
+                const quantityInput = card.querySelector('.quantity');
+
+                const itemName = itemSelect.value;
+                const description = descriptionSelect.value;
+                const quantity = parseInt(quantityInput.value) || 0;
+
+                if (itemName && quantity > 0) {
+                    if (!officeData[office]) {
+                        officeData[office] = [];
+                    }
+
+                    officeData[office].push({
+                        item: itemName,
+                        description: description || 'No description',
+                        quantity: quantity
+                    });
+
+                    totalQuantity += quantity;
+                }
+            });
+
+            // Generate table HTML
+            let tableHTML = '';
+
+            if (Object.keys(officeData).length === 0) {
+                tableHTML = `
+                    <div class="empty-summary">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                        </svg>
+                        <p>No items added yet. Select offices and add items to see the summary.</p>
+                    </div>
+                `;
+            } else {
+                tableHTML = `
+                    <table class="summary-table">
+                        <thead>
+                            <tr>
+                                <th>Office</th>
+                                <th>Items</th>
+                                <th style="text-align: right;">Quantity</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                `;
+
+                Object.entries(officeData).forEach(([office, items]) => {
+                    const officeTotal = items.reduce((sum, item) => sum + item.quantity, 0);
+                    const itemsHTML = items.map(item => `
+                        <div style="margin-bottom: 0.5rem;">
+                            <div class="item-name">${item.item}</div>
+                            <div class="item-description">${item.description}</div>
+                        </div>
+                    `).join('');
+
+                    tableHTML += `
+                            <tr>
+                                <td>
+                                    <div style="margin-top: 0.25rem; font-size: 0.8125rem;">${officeNames[office] || office}</div>
+                                </td>
+                            <td>${itemsHTML}</td>
+                            <td style="text-align: right; font-weight: 600;">${officeTotal}</td>
+                        </tr>
+                    `;
+                });
+
+                tableHTML += `
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <td colspan="2" style="text-align: right; font-weight: 600;">Total Quantity:</td>
+                                <td style="text-align: right; font-weight: 700; font-size: 1.125rem;">${totalQuantity}</td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                `;
+            }
+
+            summaryTableContainer.innerHTML = tableHTML;
+            summarySection.classList.add('show');
+        }
+
+        document.getElementById('supplierSelect').addEventListener('change', function() {
+            const otherGroup = document.getElementById('otherSupplierGroup');
+            const otherInput = document.getElementById('otherSupplierInput');
+            
+            if (this.value === 'others') {
+                otherGroup.style.display = 'block';
+                otherInput.required = true;
+            } else {
+                otherGroup.style.display = 'none';
+                otherInput.required = false;
+                otherInput.value = '';
+            }
+        });
+
+        document.getElementById('complete').addEventListener('change', function() {
+            if (this.checked) {
+                document.getElementById('partial').checked = false;
+                document.getElementById('partialInput').style.display = 'none';
+            }
+        });
+
+        document.getElementById('partial').addEventListener('change', function() {
+            if (this.checked) {
+                document.getElementById('complete').checked = false;
+                document.getElementById('partialInput').style.display = 'block';
+            } else {
+                document.getElementById('partialInput').style.display = 'none';
+            }
+        });
+
+        document.querySelector('form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('IAR Form submitted successfully! This is a demo submission.');
+        });
+
+        window.addEventListener('DOMContentLoaded', function() {
+            updateOfficeSelection();
+            
+            const firstProductSelect = document.querySelector('.product-select');
+            if (firstProductSelect) {
+                updateDescriptionOptions(firstProductSelect);
+            }
+        });
+    </script>
+</body>
+</html>

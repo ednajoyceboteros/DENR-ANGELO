@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IAR Output - DENR GSS</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
+    <style>
+        :root {
+            --primary: #10b981;
+            --primary-dark: #059669;
+            --primary-light: #d1fae5;
+            --secondary: #2563eb;
+            --accent: #8b5cf6;
+            --slate-50: #f8fafc;
+            --slate-100: #f1f5f9;
+            --slate-200: #e2e8f0;
+            --slate-300: #cbd5e1;
+            --slate-400: #94a3b8;
+            --slate-500: #64748b;
+            --slate-600: #475569;
+            --slate-700: #334155;
+            --slate-800: #1e293b;
+            --slate-900: #0f172a;
+            --white: #ffffff;
+            --radius: 12px;
+            --radius-sm: 8px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--slate-50);
+            color: var(--slate-900);
+            line-height: 1.5;
+            font-size: 14px;
+            font-weight: 400;
+        }
+
+        .app-container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar - Matching Form */
+        .sidebar {
+            width: 240px;
+            background: var(--white);
+            border-right: 1px solid var(--slate-200);
+            position: fixed;
+            height: 100vh;
+            left: 0;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--slate-200);
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .logo {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 600;
+            font-size: 0.875rem;
+            color: var(--white);
+        }
+
+        .logo-text h1 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--slate-900);
+            letter-spacing: -0.02em;
+        }
+
+        .logo-text p {
+            font-size: 0.6875rem;
+            color: var(--slate-500);
+            font-weight: 400;
+        }
+
+        .nav-menu {
+            flex: 1;
+            padding: 1rem 0;
+            overflow-y: auto;
+        }
+
+        .nav-section {
+            margin-bottom: 1.25rem;
+        }
+
+        .nav-section-title {
+            padding: 0 1rem;
+            font-size: 0.625rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--slate-400);
+            font-weight: 600;
+            margin-bottom: 0.375rem;
+        }
+
+        .nav-item {
+            padding: 0.5rem 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.625rem;
+            cursor: pointer;
+            color: var(--slate-600);
+            font-size: 0.8125rem;
+            transition: all 0.15s ease;
+            font-weight: 400;
+        }
+
+        .nav-item:hover {
+            background: var(--slate-100);
+            color: var(--slate-900);
+        }
+
+        .nav-item.active {
+            background: var(--primary-light);
+            color: var(--primary);
+            font-weight: 500;
+        }
+
+        .nav-icon {
+            width: 16px;
+            height: 16px;
+            opacity: 0.8;
+        }
+
+        .sidebar-footer {
+            padding: 1rem;
+            border-top: 1px solid var(--slate-200);
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 0.625rem;
+        }
+
+        .user-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 6px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.6875rem;
+            color: var(--white);
+        }
+
+        .user-info h4 {
+            font-size: 0.8125rem;
+            font-weight: 500;
+            color: var(--slate-900);
+        }
+
+        .user-info p {
+            font-size: 0.6875rem;
+            color: var(--slate-500);
+            font-weight: 400;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            margin-left: 240px;
+            padding: 2rem;
+            max-width: 1400px;
+        }
+
+        /* Page Header */
+        .page-header {
+            margin-bottom: 2rem;
+        }
+
+        .page-title-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
+        }
+
+        .title-content h1 {
+            font-size: 1.5rem;
+            font-weight: 500;
+            color: var(--slate-900);
+            letter-spacing: -0.02em;
+            margin-bottom: 0.375rem;
+        }
+
+        .title-content p {
+            font-size: 0.8125rem;
+            color: var(--slate-500);
+            font-weight: 400;
+            letter-spacing: 0.01em;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.375rem;
+            padding: 0.375rem 0.875rem;
+            background: var(--primary-light);
+            color: #065f46;
+            border-radius: 6px;
+            font-size: 0.8125rem;
+            font-weight: 500;
+        }
+
+        .status-dot {
+            width: 6px;
+            height: 6px;
+            background: var(--primary);
+            border-radius: 50%;
+        }
+
+        .action-bar {
+            display: flex;
+            gap: 0.75rem;
+            padding: 1.25rem;
+            background: var(--white);
+            border-radius: var(--radius);
+            border: 1px solid var(--slate-200);
+        }
+
+        .back-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.625rem 1.25rem;
+            border: 1px solid var(--slate-300);
+            background: var(--white);
+            border-radius: var(--radius-sm);
+            font-size: 0.875rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            text-decoration: none;
+            color: var(--slate-700);
+        }
+
+        .back-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .btn {
+            padding: 0.625rem 1.5rem;
+            border-radius: var(--radius-sm);
+            font-weight: 500;
+            font-size: 0.875rem;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            border: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-secondary {
+            background: var(--white);
+            color: var(--slate-700);
+            border: 1px solid var(--slate-300);
+        }
+
+        .btn-secondary:hover {
+            background: var(--slate-100);
+            border-color: var(--slate-400);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+        }
+
+        /* Content Grid */
+        .content-grid {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: var(--radius);
+            border: 1px solid var(--slate-200);
+            padding: 1.5rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.25rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--slate-200);
+        }
+
+        .card-title {
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--slate-900);
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        .card-badge {
+            padding: 0.25rem 0.75rem;
+            background: var(--slate-100);
+            color: var(--slate-600);
+            border-radius: 4px;
+            font-size: 0.6875rem;
+            font-weight: 500;
+        }
+
+        /* Info Grid */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.25rem;
+        }
+
+        .info-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0.375rem;
+        }
+
+        .info-label {
+            font-size: 0.625rem;
+            font-weight: 600;
+            color: var(--slate-400);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .info-value {
+            font-size: 0.9375rem;
+            color: var(--slate-900);
+            font-weight: 500;
+            letter-spacing: -0.01em;
+        }
+
+        /* Items Section */
+        .items-section {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .office-group {
+            border: 1px solid var(--slate-200);
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+        }
+
+        .office-header {
+            padding: 0.875rem 1.25rem;
+            background: var(--slate-100);
+            border-bottom: 1px solid var(--slate-200);
+            font-weight: 500;
+            color: var(--slate-900);
+            font-size: 0.75rem;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        .office-items {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .item-row {
+            padding: 1rem 1.25rem;
+            border-bottom: 1px solid var(--slate-200);
+            display: grid;
+            grid-template-columns: 2fr 80px 100px 1.5fr;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .item-row:last-child {
+            border-bottom: none;
+        }
+
+        .item-details h4 {
+            font-size: 0.8125rem;
+            font-weight: 500;
+            color: var(--slate-900);
+            margin-bottom: 0.25rem;
+            letter-spacing: -0.01em;
+        }
+
+        .item-details p {
+            font-size: 0.6875rem;
+            color: var(--slate-500);
+            font-weight: 400;
+            letter-spacing: 0.01em;
+        }
+
+        .item-qty {
+            text-align: center;
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--slate-900);
+            font-family: 'JetBrains Mono', monospace;
+            letter-spacing: -0.02em;
+        }
+
+        .item-unit {
+            text-align: center;
+            font-size: 0.6875rem;
+            color: var(--slate-400);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .item-property {
+            font-size: 0.6875rem;
+            color: var(--slate-700);
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 500;
+            letter-spacing: 0.01em;
+        }
+
+        /* Signatures */
+        .signatures-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .signature-card {
+            padding: 1.25rem;
+            border: 1px solid var(--slate-200);
+            border-radius: var(--radius-sm);
+            background: var(--slate-50);
+        }
+
+        .signature-role {
+            font-size: 0.625rem;
+            font-weight: 600;
+            color: var(--slate-400);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 0.75rem;
+        }
+
+        .signature-name {
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--slate-900);
+            margin-bottom: 0.5rem;
+            letter-spacing: 0.01em;
+        }
+
+        .signature-date {
+            font-size: 0.6875rem;
+            color: var(--slate-500);
+            font-weight: 400;
+            letter-spacing: 0.01em;
+        }
+
+        /* Hidden export template */
+        #pdfExportTemplate {
+            display: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .sidebar {
+                left: -240px;
+                transition: left 0.3s;
+            }
+
+            .sidebar.open {
+                left: 0;
+            }
+
+            .main-content {
+                margin-left: 0;
+                padding: 1rem;
+            }
+
+            .page-title-section {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .action-bar {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .item-row {
+                grid-template-columns: 1fr;
+                gap: 0.75rem;
+            }
+
+            .item-qty,
+            .item-unit {
+                text-align: left;
+            }
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--slate-100);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--slate-300);
+            border-radius: 3px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--slate-400);
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-section">
+                    <div class="logo">GSS</div>
+                    <div class="logo-text">
+                        <h1>DENR GSS</h1>
+                        <p>Tracking System</p>
+                    </div>
+                </div>
+            </div>
+
+            <nav class="nav-menu">
+                <div class="nav-section">
+                    <div class="nav-section-title">Main</div>
+                    <div class="nav-item">
+                        <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+                        </svg>
+                        <span class="nav-text">Dashboard</span>
+                    </div>
+                    <div class="nav-item">
+                        <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4"/>
+                        </svg>
+                        <span class="nav-text">Inventory</span>
+                    </div>
+                </div>
+
+                <div class="nav-section">
+                    <div class="nav-section-title">Forms & Reports</div>
+                    <div class="nav-item active">
+                        <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                        </svg>
+                        <span class="nav-text">IAR</span>
+                    </div>
+                    <div class="nav-item">
+                        <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/>
+                        </svg>
+                        <span class="nav-text">RIS</span>
+                    </div>
+                    <div class="nav-item">
+                        <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                        </svg>
+                        <span class="nav-text">RSMI</span>
+                    </div>
+                    <div class="nav-item">
+                        <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                        </svg>
+                        <span class="nav-text">ICS</span>
+                    </div>
+                    <div class="nav-item">
+                        <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+                        </svg>
+                        <span class="nav-text">RSEPI</span>
+                    </div>
+                    <div class="nav-item">
+                        <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                        </svg>
+                        <span class="nav-text">PAR</span>
+                    </div>
+                </div>
+
+                <div class="nav-section">
+                    <div class="nav-section-title">Analytics</div>
+                    <div class="nav-item">
+                        <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 8v8m-4-5v5m-4-2v2m-2 4h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                        </svg>
+                        <span class="nav-text">Reports Dashboard</span>
+                    </div>
+                    <div class="nav-item">
+                        <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                        </svg>
+                        <span class="nav-text">Export Data</span>
+                    </div>
+                </div>
+
+                <div class="nav-section">
+                    <div class="nav-section-title">Settings</div>
+                    <div class="nav-item">
+                        <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                        </svg>
+                        <span class="nav-text">Configuration</span>
+                    </div>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="user-avatar">EB</div>
+                    <div class="user-info">
+                        <h4>EJ Boteros</h4>
+                        <p>CDD Officer</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Page Header -->
+            <div class="page-header">
+                <div class="page-title-section">
+                    <div class="title-content">
+                        <h1>Inspection and Acceptance Report</h1>
+                        <p>IAR-2025-001 • Generated on February 04, 2026</p>
+                    </div>
+                    <div class="status-badge">
+                        <span class="status-dot"></span>
+                        Completed
+                    </div>
+                </div>
+                <div class="action-bar">
+                    <a href="iar-form.html" class="back-btn">
+                        <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+                        </svg>
+                        Back to Form
+                    </a>
+                    <div style="flex: 1;"></div>
+                    <button class="btn btn-secondary" onclick="exportToExcel()">
+                        <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                        </svg>
+                        Export Excel
+                    </button>
+                    <button class="btn btn-primary" onclick="downloadPDF()">
+                        <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                        </svg>
+                        Download PDF
+                    </button>
+                </div>
+            </div>
+
+            <!-- Content Grid -->
+            <div class="content-grid" id="documentContent">
+                <!-- Basic Information Card -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Basic Information</h3>
+                        <span class="card-badge">Primary Details</span>
+                    </div>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <span class="info-label">IAR Number</span>
+                            <span class="info-value">IAR-2025-001</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">IAR Date</span>
+                            <span class="info-value">February 02, 2025</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">P.O. Number</span>
+                            <span class="info-value">PO-2025-0123</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">P.O. Date</span>
+                            <span class="info-value">January 15, 2025</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Obligation Number</span>
+                            <span class="info-value">OBL-2025-0456</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Obligation Date</span>
+                            <span class="info-value">January 12, 2025</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Supplier Information Card -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Supplier Information</h3>
+                        <span class="card-badge">Vendor Details</span>
+                    </div>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <span class="info-label">Supplier</span>
+                            <span class="info-value">RASA Surveying Instruments</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Invoice No.</span>
+                            <span class="info-value">INV-2025-0045</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Invoice Date</span>
+                            <span class="info-value">Jan 28, 2025</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Delivery Receipt Number</span>
+                            <span class="info-value">DR-2025-0089</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Items Received Card -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Items Received</h3>
+                        <span class="card-badge">2 Offices</span>
+                    </div>
+                    <div class="items-section">
+                        <!-- CDD Office -->
+                        <div class="office-group">
+                            <div class="office-header">Conservation Development Division (CDD)</div>
+                            <div class="office-items">
+                                <div class="item-row">
+                                    <div class="item-details">
+                                        <h4>Multi-Rotor Drone</h4>
+                                        <p>DJI Mavic 3 Enterprise - 20MP Camera</p>
+                                    </div>
+                                    <div class="item-qty">2</div>
+                                    <div class="item-unit">Unit</div>
+                                    <div class="item-property">PROP-2025-001, PROP-2025-002</div>
+                                </div>
+                                <div class="item-row">
+                                    <div class="item-details">
+                                        <h4>Drone Base Station</h4>
+                                        <p>DJI Dock 2 - Automated Charging</p>
+                                    </div>
+                                    <div class="item-qty">1</div>
+                                    <div class="item-unit">Unit</div>
+                                    <div class="item-property">PROP-2025-003</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Administrative Division -->
+                        <div class="office-group">
+                            <div class="office-header">Administrative Division</div>
+                            <div class="office-items">
+                                <div class="item-row">
+                                    <div class="item-details">
+                                        <h4>Bond Paper</h4>
+                                        <p>Letter - 70gsm - Paperone</p>
+                                    </div>
+                                    <div class="item-qty">50</div>
+                                    <div class="item-unit">Ream</div>
+                                    <div class="item-property">STOCK-2025-001</div>
+                                </div>
+                                <div class="item-row">
+                                    <div class="item-details">
+                                        <h4>Ballpen</h4>
+                                        <p>Blue - 0.5mm - Pilot G-Tec-C4</p>
+                                    </div>
+                                    <div class="item-qty">100</div>
+                                    <div class="item-unit">Piece</div>
+                                    <div class="item-property">STOCK-2025-002</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Signatures Card -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Inspection & Acceptance</h3>
+                        <span class="card-badge">Approvals</span>
+                    </div>
+                    <div class="signatures-grid">
+                        <div class="signature-card">
+                            <div class="signature-role">Property Inspector</div>
+                            <div class="signature-name">MARIA CLARA SANTOS</div>
+                            <div class="signature-date">Date: Feb 01, 2025</div>
+                        </div>
+                        <div class="signature-card">
+                            <div class="signature-role">Property Custodian</div>
+                            <div class="signature-name">APRIL JOY A. CELESTIAL</div>
+                            <div class="signature-date">Date: Feb 02, 2025</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+function downloadPDF() {
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF('p', 'mm', 'a4');
+    
+    const pageWidth = doc.internal.pageSize.getWidth();
+    const pageHeight = doc.internal.pageSize.getHeight();
+    const margin = 15;
+    let yPos = margin;
+
+    // Appendix 62 (top right)
+    doc.setFontSize(11);
+    doc.setFont('helvetica', 'italic');
+    doc.text('Appendix 62', pageWidth - margin, yPos, { align: 'right' });
+    yPos += 15;
+
+    // Title
+    doc.setFontSize(14);
+    doc.setFont('helvetica', 'bold');
+    doc.text('INSPECTION AND ACCEPTANCE REPORT', pageWidth / 2, yPos, { align: 'center' });
+    yPos += 15;
+
+    // Entity and Fund Cluster row
+    doc.setFontSize(11);
+    doc.setFont('helvetica', 'bold');
+    doc.text('Entity Name : DENR 6, Iloilo City', margin, yPos);
+    doc.text('Fund Cluster : ___________', pageWidth - margin - 50, yPos);
+    yPos += 10;
+
+    // Information Table - FIXED: No horizontal lines, Billing Invoice inside cell
+    doc.autoTable({
+        startY: yPos,
+        head: [],
+        body: [
+            [
+                { content: 'Supplier: RASA SURVEYING INSTRUMENTS', colSpan: 2 },
+                'IAR No. : 25-03-040'
+            ],
+            [
+                { content: 'P.R. No.: 24-101-12-283  Dated: December 26, 2024', colSpan: 2 },
+                'Date: March 7, 2025'
+            ],
+            [
+                { content: 'Requisitioning Office/Dept. : CDD', colSpan: 2 },
+                'Billing Invoice:\n1978 & 1979'
+            ],
+            [
+                { content: 'Responsibility Center Code : _______________________________', colSpan: 2 },
+                'Date: March 7, 2025'
+            ]
+        ],
+        theme: 'plain',
+        styles: {
+            fontSize: 10,
+            cellPadding: 3,
+            lineColor: [0, 0, 0],
+            lineWidth: 0.5
+        },
+        columnStyles: {
+            0: { cellWidth: 80 },
+            1: { cellWidth: 35 },
+            2: { cellWidth: 65 }
+        },
+        didDrawCell: function(data) {
+            const doc = data.doc;
+            const cell = data.cell;
+            
+            // Draw only outer borders and vertical lines
+            doc.setLineWidth(0.5);
+            doc.setDrawColor(0, 0, 0);
+            
+            // Top border (only for first row)
+            if (data.row.index === 0) {
+                doc.line(cell.x, cell.y, cell.x + cell.width, cell.y);
+            }
+            
+            // Bottom border (only for last row)
+            if (data.row.index === data.table.body.length - 1) {
+                doc.line(cell.x, cell.y + cell.height, cell.x + cell.width, cell.y + cell.height);
+            }
+            
+            // Left border (only for first column)
+            if (data.column.index === 0) {
+                doc.line(cell.x, cell.y, cell.x, cell.y + cell.height);
+            }
+            
+            // Right border (only for last column)
+            if (data.column.index === data.table.columns.length - 1) {
+                doc.line(cell.x + cell.width, cell.y, cell.x + cell.width, cell.y + cell.height);
+            }
+            
+            // Vertical line between left group and right column
+            if (data.column.index === 1) {
+                doc.line(cell.x + cell.width, cell.y, cell.x + cell.width, cell.y + cell.height);
+            }
+        },
+        margin: { left: margin, right: margin }
+    });
+
+    yPos = doc.lastAutoTable.finalY + 5;
+
+    // Items Table
+    doc.autoTable({
+        startY: yPos,
+        head: [['Stock/\nProperty No.', 'Description', 'Unit', 'Quantity']],
+        body: [
+            ['', 'Procurement of two (2) units medium multi-rotor drone (VTOL) with Mobile Ground Station and Flight Software and Provision of related Services in support to Protected Area Activities', 'lot', '1'],
+            ['', 'Inclusion/breakdown of quantities:', '', ''],
+            ['', '    Medium Multi-Rotor Drone', '', '2'],
+            ['', '    Base Station', '', '2'],
+            ['', '    Batteries', '', '6'],
+            ['', '    And other accessories indicated in the TOR.', '', ''],
+            ['', '    Camera Survey Guide', '', '2'],
+            ['', '    LiDAR', '', '2'],
+            ['', '    Multispectral Drone', '', '2'],
+            ['', '    Telemetry Laptop', '', '2'],
+            ['', '    Image Processing Laptop', '', '2'],
+            ['', '    Image Processing Software', '', '2'],
+            ['', '    Processing Software', '', '2'],
+            ['', '    Note: Two (2) units of DJI Matrice 350 RTK with two (2) sets of payloads. (Survey grade camera and LiDAR) and two (2) units of DJI Mavic 3 Multispectral drone with built-in Multispectral Camera)', '', ''],
+            ['', '', '', ''],
+            ['', '    Note: Scope of works, please refer to attached Terms of Reference (TOR)', '', ''],
+            ['', '', '', ''],
+            ['', '    Purpose: For official use the CDD for mapping of the landscape and ecosystem of the protected areas for the purpose of biodiversity monitoring, detecting change, spatial planning and post-disaster response.', '', '']
+        ],
+        theme: 'grid',
+        styles: {
+            fontSize: 9,
+            cellPadding: 2.5,
+            lineColor: [0, 0, 0],
+            lineWidth: 0.5
+        },
+        headStyles: {
+            fillColor: [255, 255, 255],
+            textColor: [0, 0, 0],
+            fontStyle: 'bold',
+            halign: 'center',
+            valign: 'middle'
+        },
+        columnStyles: {
+            0: { cellWidth: 30, halign: 'center' },
+            1: { cellWidth: 90 },
+            2: { cellWidth: 20, halign: 'center' },
+            3: { cellWidth: 30, halign: 'right' }
+        },
+        margin: { left: margin, right: margin }
+    });
+
+    yPos = doc.lastAutoTable.finalY + 5;
+
+    // Inspection and Acceptance Table
+    doc.autoTable({
+        startY: yPos,
+        head: [['INSPECTION', 'ACCEPTANCE']],
+        body: [
+            ['Date Inspected : _______________', 'Date Received : _______________'],
+            [
+                '☐ Inspected, verified and found in order as to\n    quantity and specifications',
+                '☐ Complete\n\n☐ Partial (pls. specify quantity)'
+            ],
+            ['', ''],
+            ['_________________________________\nProperty Inspector', 'APRIL JOY A. CELESTIAL\nProperty Custodian']
+        ],
+        theme: 'grid',
+        styles: {
+            fontSize: 10,
+            cellPadding: 3,
+            lineColor: [0, 0, 0],
+            lineWidth: 0.5,
+            minCellHeight: 15
+        },
+        headStyles: {
+            fillColor: [255, 255, 255],
+            textColor: [0, 0, 0],
+            fontStyle: 'bold',
+            halign: 'left'
+        },
+        columnStyles: {
+            0: { cellWidth: 90 },
+            1: { cellWidth: 90 }
+        },
+        bodyStyles: {
+            valign: 'top'
+        },
+        margin: { left: margin, right: margin }
+    });
+
+    // Save PDF
+    doc.save('IAR-25-03-040-RASA.pdf');
+}
+
+
+        function exportToExcel() {
+            const data = [
+                ['DEPARTMENT OF ENVIRONMENT AND NATURAL RESOURCES'],
+                ['Region 6 - Western Visayas'],
+                ['INSPECTION AND ACCEPTANCE REPORT'],
+                [''],
+                ['BASIC INFORMATION'],
+                ['IAR Number', 'IAR-2025-001', 'Obligation Number', 'OBL-2025-0456'],
+                ['IAR Date', 'February 02, 2025', 'Obligation Date', 'January 12, 2025'],
+                ['P.O. Number', 'PO-2025-0123', '', ''],
+                ['P.O. Date', 'January 15, 2025', '', ''],
+                [''],
+                ['SUPPLIER INFORMATION'],
+                ['Supplier', 'RASA Surveying Instruments', 'Invoice No.', 'INV-2025-0045'],
+                ['Invoice Date', 'Jan 28, 2025', 'DR Number', 'DR-2025-0089'],
+                [''],
+                ['ITEMS RECEIVED'],
+                ['Office', 'Description', 'Qty', 'Unit', 'Stock/ICS/Property No.'],
+                ['Conservation Development Division (CDD)', 'Multi-Rotor Drone - DJI Mavic 3 Enterprise - 20MP Camera', '2', 'Unit', 'PROP-2025-001, PROP-2025-002'],
+                ['', 'Drone Base Station - DJI Dock 2 - Automated Charging', '1', 'Unit', 'PROP-2025-003'],
+                ['Administrative Division', 'Bond Paper - Letter - 70gsm - Paperone', '50', 'Ream', 'STOCK-2025-001'],
+                ['', 'Ballpen - Blue - 0.5mm - Pilot G-Tec-C4', '100', 'Piece', 'STOCK-2025-002'],
+                [''],
+                ['SIGNATURES'],
+                ['Property Inspector', 'MARIA CLARA SANTOS', 'Date: Feb 01, 2025'],
+                ['Property Custodian', 'APRIL JOY A. CELESTIAL', 'Date: Feb 02, 2025']
+            ];
+
+            const worksheet = XLSX.utils.aoa_to_sheet(data);
+            
+            worksheet['!cols'] = [
+                { wch: 25 },
+                { wch: 45 },
+                { wch: 10 },
+                { wch: 10 },
+                { wch: 30 }
+            ];
+
+            const workbook = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(workbook, worksheet, 'IAR-2025-001');
+            XLSX.writeFile(workbook, 'IAR-2025-001.xlsx');
+        }
+
+        window.addEventListener('DOMContentLoaded', function() {
+            const iarData = localStorage.getItem('iarFormData');
+            if (iarData) {
+                const data = JSON.parse(iarData);
+                console.log('IAR Data:', data);
+            }
+        });
+    </script>
+</body>
+</html>
